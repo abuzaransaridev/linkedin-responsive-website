@@ -109,116 +109,126 @@
         /* Main Layout */
         main {
             display: grid;
-            grid-template-columns: 20% 50% 30%;
+            grid-template-columns: 19% 50% 30%;
             gap: 5px;
             background-color: bisque;
-            padding:1.5% 5.5%;
+            padding:2.3% 5.3%;
         }
 
-        main .container {
-            color: red;
-            padding: 5% 2%;
-            text-align: center;
-            font-size: 1rem;
-        }
+		main .container {
+			text-align: center;
+			font-size: 1rem;
+		}
 
-			/* Left Section */
+		/* Left Section */
 
-			.left-section {
-				display: flex;
-				flex-direction: column;
-				gap: 10px;
-			}
+		.left-section {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
 
-			/* Profile Card */
+		/* Profile Card */
 
-			.profile-card {
-				background: white;
-				border-radius: 10px;
-				overflow: hidden;
-				position: relative;
-				padding-bottom: 15px;
-			}
+		.profile-card {
+			background: white;
+			border-radius: 10px;			
+			position: relative;			
+			cursor:pointer;
+			text-align:left;
+		}
 
-			.cover-image {
-				height: 65px;
-				width: 100%;
-				overflow: hidden;
-			}
+		.cover-image {
+			height: 58px;
+			width: 100%;
+			border-top-left-radius: 10px;
+			border-top-right-radius: 10px;
+			position:relative;
+		}
 
-			.cover-image img {
-				height: 100%;
-				width: 100%;
-				object-fit: cover;
-			}
+		.banner_img{
+			height: 100%;
+			width: 100%;
+			border-top-left-radius: 10px;
+			border-top-right-radius: 10px;				
+		}
 
-			.profile-image {
-				height: 75px;
-				width: 75px;
-				border-radius: 50%;
-				border: 3px solid white;
-				object-fit: cover;
-				margin-top: -38px;
-				position: relative;
-			}
+		.profile-image {
+			height: 5rem;
+			width: 5rem;				
+			border: 1px solid white;
+			border-radius:50%;
+			object-fit: cover;				
+		}
+		.image_card{
+			height:5rem;
+			width:5rem;
+			border-radius: 50%;
+			background:white;
+			position:absolute;
+			top:55%;
+			left:8%;	
+		}
+		.top_card{
+			height:112px;
+		}
+		.bottom_card{
+			padding:1rem;				
+		}
+		.headline{
+			font-size: 0.8rem;
+			color:#545454;
+			line-height:0.9rem;
+		}
+		.city_name{
+			font-size: 0.8rem;
+			color:#9E9E9E;
+		}
+		.city_name {
+			line-height:1rem;
+			background:green;
+		}
+		.college {
+			padding:1rem;
+			background:green;
+			font-size: 12px;
+			font-weight: bold;
+			color: #555;
+		}
 
-			.profile-card h3 {
-				margin-top: 10px;
-				color: #222;
-			}
+		/* Analytics Card */
 
-			.profile-card p {
-				font-size: 12px;
-				color: gray;
-				padding: 8px;
-			}
+		.analytics-card {
+			background: white;
+			border-radius: 10px;
+			padding: 15px;
+			text-align: left;
+		}
 
-			.profile-card hr {
-				border: 0;
-				border-top: 1px solid #ddd;
-				margin: 12px 0;
-			}
+		.analytics-card div {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 12px;
+			font-size: 13px;
+		}
 
-			.college {
-				font-size: 12px;
-				font-weight: bold;
-				color: #555;
-				padding: 0 10px;
-			}
+		.analytics-card strong {
+			color: #0a66c2;
+		}
 
-			/* Analytics Card */
+		/* My Items */
 
-			.analytics-card {
-				background: white;
-				border-radius: 10px;
-				padding: 15px;
-				text-align: left;
-			}
-
-			.analytics-card div {
-				display: flex;
-				justify-content: space-between;
-				margin-bottom: 12px;
-				font-size: 13px;
-			}
-
-			.analytics-card strong {
-				color: #0a66c2;
-			}
-
-			/* My Items */
-
-			.items-card {
-				display: flex;
-				align-items: center;
-				gap: 10px;
-				background: white;
-				padding: 15px;
-				border-radius: 10px;
-				font-size: 13px;
-				font-weight: bold;
-				color: #555;
-			}		
+		.items-card {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			background: white;
+			padding: 15px;
+			border-radius: 10px;
+			font-size: 13px;
+			font-weight: bold;
+			color: #555;
+		}		
 		
         /* Responsive Design */
         @media (max-width: 1100px) {
@@ -358,23 +368,24 @@
 		<aside class="container left-section">
 
 			<div class="profile-card">
-
-				<div class="cover-image">
-					<img alt="banner_photo" src="https://media.licdn.com/dms/image/v2/D4D16AQHB6BmeTcqEcQ/profile-displaybackgroundimage-shrink_350_1400/B4DZ6NhVT8KQAU-/0/1780490786407?e=1796860800&v=beta&t=onwLQRp8yte8jo-qVahmAA8V5_m72cQUyyRqDXOZkzY">				
+				<div class="top_card">
+					<div class="cover-image">
+						<img class="banner_img" alt="banner_photo" src="https://media.licdn.com/dms/image/v2/D4D16AQHB6BmeTcqEcQ/profile-displaybackgroundimage-shrink_350_1400/B4DZ6NhVT8KQAU-/0/1780490786407?e=1796860800&v=beta&t=onwLQRp8yte8jo-qVahmAA8V5_m72cQUyyRqDXOZkzY">				
+						<div class="image_card">				
+							<img class="profile-image" alt="Profile" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g">
+						</div>
+					</div>
 				</div>
+				<div class="bottom_card">
+					<h3>Abuzar Ansari</h3>
 
-				<img src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g"
-					class="profile-image"
-					alt="Profile">
-
-				<h3>Abuzar Ansari</h3>
-
-				<p>Computer Science Student | Aspiring Full-Stack Developer</p>
-
-				<hr>
-
-				<div class="college">
-					Rajiv Gandhi College of Computer Science
+					<div>
+						<p class="headline">Computer Science Student | Aspiring Full-Stack Developer|</p>
+						<p class="city_name">Aurangabad, Maharashtra</p>
+					</div>
+					<div class="college">
+						Rajiv Gandhi College of Computer Science
+					</div>				
 				</div>
 
 			</div>
