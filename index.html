@@ -1,295 +1,765 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>LinkedIn Responsive Website</title>
+    <title>LinkedIn Home | Abuzar Ansari</title>
 
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- Remix Icon -->
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+    rel="stylesheet">
 
     <style>
+
+        /* ================= RESET ================= */
+
         * {
-            padding: 0;
             margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            background-color: rgb(147, 168, 168);
             font-family: Arial, sans-serif;
+            background: #f3f2ef;
+            color: #191919;
         }
 
         a {
             text-decoration: none;
+            color: inherit;
         }
 
-        /* Header */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        :root {
+            --primary: #0a66c2;
+            --border: #e0e0e0;
+            --muted: #666;
+            --white: #fff;
+        }
+
+        /* ================= HEADER ================= */
+
         header {
+            height: 3.75rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 4.8rem;
-            background-color: white;
+            padding: 0 5%;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 1rem;
         }
 
-        header > div {
+        .header-left {
             display: flex;
             align-items: center;
-            justify-content: center;
-            width: 29%;
+            gap: 0.5rem;
+            width: 30%;
         }
 
-        .fa-linkedin {
-            color: blue;
+        .linkedin-logo {
             font-size: 2.5rem;
+            color: var(--primary);
         }
 
-        /* Search Box */
-        .input_box {
-            background-color: white;
-            margin-left: 0.5rem;
-            border-radius: 20px;
-            padding-left: 0.45rem;
+        .search-box {
             display: flex;
             align-items: center;
+            background: #edf3f8;
+            padding: 0 0.75rem;
+            border-radius: 5px;
+            height: 2.25rem;
             width: 100%;
-            border: 1px solid gray;
+            gap: 0.5rem;
         }
 
-        header input {
-            outline: none;
-            padding: 0.6rem 0.2rem;
+        .search-box input {
+            width: 100%;
             border: none;
-            border-radius: 20px;
-            width: 100%;
+            outline: none;
+            background: transparent;
+            font-size: 0.85rem;
         }
 
-        .input_box:hover,
-        header input:hover {
-            background-color: rgba(147, 168, 168, 0.2);
+        .search-box i {
+            font-size: 1rem;
         }
 
         /* Navigation */
+
         nav {
             display: flex;
-            gap: 1px;
+            align-items: center;
+            height: 100%;
         }
 
-        .boxes {
+        .nav-item {
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            padding: 0.1rem 0.85rem;
-            font-size: 0.85rem;
-            color: #555;
+            min-width: 4.2rem;
+            height: 100%;
+            padding: 0.25rem;
+            color: #666;
+            font-size: 0.7rem;
+            border-bottom: 2px solid transparent;
+            gap: 0.15rem;
         }
 
-        .home-font {
-            font-size: 1.5rem;
+        .nav-item i {
+            font-size: 1.4rem;
         }
 
-        .boxes:hover {
-            color: black;
+        .nav-item:hover {
+            color: #191919;
         }
 
-        /* Profile Logo */
-        .logo {
+        .nav-item.active {
+            color: #191919;
+            border-bottom-color: #191919;
+        }
+
+        .nav-item img {
+            height: 1.5rem;
+            width: 1.5rem;
             border-radius: 50%;
-            height: 25px;
-            width: 28px;
             object-fit: cover;
         }
 
-        /* Main Layout */
+        /* ================= MAIN LAYOUT ================= */
+
         main {
             display: grid;
-            grid-template-columns: 19% 50% 30%;
-            gap: 5px;
-            background-color: bisque;
-            padding:2.3% 5.3%;
+            grid-template-columns: minmax(0, 19%) minmax(0, 50%) minmax(0, 1fr);
+            gap: 1.25rem;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            align-items: start;
         }
 
-		main .container {
-			text-align: center;
-			font-size: 1rem;
-		}
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            margin-bottom: 0.625rem;
+            overflow: hidden;
+        }
 
-		/* Left Section */
+        /* ================= LEFT SIDEBAR ================= */
 
-		.left-section {
-			display: flex;
-			flex-direction: column;
-			gap: 10px;
-		}
+        .left-sidebar {
+            position: sticky;
+            top: 4.5rem;
+        }
 
-		/* Profile Card */
+        /* Profile Card */
 
-		.profile-card {
-			background: white;
-			border-radius: 10px;			
-			position: relative;			
-			cursor:pointer;
-			text-align:left;
-		}
+        .profile-card {
+            text-align: left;
+        }
 
-		.cover-image {
-			height: 58px;
-			width: 100%;
-			border-top-left-radius: 10px;
-			border-top-right-radius: 10px;
-			position:relative;
-		}
+        .profile-banner {
+            height: 4rem;
+            position: relative;
+        }
 
-		.banner_img{
-			height: 100%;
-			width: 100%;
-			border-top-left-radius: 10px;
-			border-top-right-radius: 10px;				
-		}
+        .profile-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-		.profile-image {
-			height: 5rem;
-			width: 5rem;				
-			border: 1px solid white;
-			border-radius:50%;
-			object-fit: cover;			
-		}
-		.image_card{
-			height:5rem;
-			width:5rem;
-			border-radius: 50%;
-			background:white;
-			position:absolute;
-			top:55%;
-			left:8%;
-		}
-		.top_card{
-			height:112px;			
-		}
-		.bottom_card{
-			padding:1rem;		
-		}
-		.bottom_card div{
-			padding-bottom:0.6rem;
-		}
-		.headline{
-			font-size: 0.8rem;
-			color:#545454;
-			line-height:0.9rem;
-			
-		}
-		.city_name{
-			font-size: 0.8rem;
-			color:#9E9E9E;
-		}
-		.city_name {
-			line-height:1rem;			 		
-		}
-		.college {
-			display:flex;
-			align-items:center;
-			gap:0.6rem;
-			font-size: 12px;
-			font-weight: bold;
-			color: #555;
-		}
-		/* Analytics Card */
+        .profile-photo {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            width: 4.5rem;
+            height: 4.5rem;
+        }
 
-		.analytics-card {
-			display:flex;
-			flex-direction:column;
-			font-size:12px;
-			font-weight:bold;
-				
-			border-radius: 10px;
-			padding: 0px 15px;
-			cursor:pointer;
-			background:green;
-			margin:0;
-		}
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            border: 2px solid white;
+            border-radius: 50%;
+            object-fit: cover;
+        }
 
-		.analytics-card div {
-			display: flex;
-			justify-content: space-between;
-			font-size: 13px;
-			margin:10px 0px;
-		}
+        .profile-info {
+            padding: 3rem 1rem 1rem;
+        }
 
-		.analytics-card strong {
-			color: #0a66c2;
-		}
+        .profile-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
 
-		/* My Items */
+        .profile-info p {
+            font-size: 0.78rem;
+            line-height: 1.4;
+            color: #555;
+        }
 
-		.items-card {
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			background: white;
-			padding: 15px;
-			border-radius: 10px;
-			font-size: 13px;
-			font-weight: bold;
-			color: #555;
-		}		
-		
-        /* Responsive Design */
+        .profile-location {
+            color: #888 !important;
+            margin-top: 0.25rem;
+        }
+
+        .college-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .college-info img {
+            width: 1.5rem;
+            height: 1.5rem;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        /* Analytics */
+
+        .analytics {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .analytics p {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 0.8rem;
+        }
+
+        .analytics-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .analytics-row strong {
+            color: var(--primary);
+        }
+
+        .premium {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .premium p {
+            font-size: 0.78rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .premium strong {
+            display: block;
+            margin-top: 0.7rem;
+            font-size: 0.8rem;
+        }
+
+        .my-items {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ================= CENTER FEED ================= */
+
+        .feed {
+            min-width: 0;
+        }
+
+        /* Create Post */
+
+        .create-post {
+            padding: 1rem;
+        }
+
+        .post-top {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .user-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .post-input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #aaa;
+            border-radius: 2rem;
+            background: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: left;
+            color: #555;
+        }
+
+        .post-input:hover {
+            background: #f3f2ef;
+        }
+
+        .post-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .post-option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: none;
+            background: transparent;
+            padding: 0.5rem;
+            color: #555;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .post-option i {
+            font-size: 1.3rem;
+        }
+
+        .photo-icon { color: #378fe9; }
+        .video-icon { color: #5f9b41; }
+        .event-icon { color: #c37d16; }
+        .article-icon { color: #e16745; }
+
+        /* Sort */
+
+        .sort-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .sort-bar hr {
+            flex: 1;
+            border: none;
+            border-top: 1px solid #aaa;
+        }
+
+        /* Posts */
+
+        .post-card {
+            padding: 1rem;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+        }
+
+        .post-user-info h4 {
+            font-size: 0.85rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .post-user-info p {
+            font-size: 0.7rem;
+            color: #777;
+            line-height: 1.4;
+        }
+
+        .post-menu {
+            border: none;
+            background: transparent;
+            font-size: 1.3rem;
+        }
+
+        .post-description {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            overflow-wrap: anywhere;
+        }
+
+        .post-image {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Post Stats */
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.72rem;
+            color: #777;
+        }
+
+        .reaction-icons {
+            color: var(--primary);
+            margin-right: 0.3rem;
+        }
+
+        /* Post Actions */
+
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 0.5rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .action-btn i {
+            font-size: 1.2rem;
+        }
+
+        .action-btn:hover {
+            background: #f3f2ef;
+            border-radius: 5px;
+        }
+
+        .action-btn.liked {
+            color: var(--primary);
+        }
+
+        /* Comments */
+
+        .comment-box {
+            display: none;
+            margin-top: 0.8rem;
+            gap: 0.5rem;
+        }
+
+        .comment-box.show {
+            display: flex;
+        }
+
+        .comment-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #aaa;
+            border-radius: 2rem;
+            outline: none;
+        }
+
+        .comment-box button {
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 2rem;
+            padding: 0.5rem 0.9rem;
+        }
+
+        .comments-list {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .comment-item {
+            background: #f3f2ef;
+            border-radius: 0.7rem;
+            padding: 0.6rem;
+            margin-top: 0.4rem;
+        }
+
+        /* ================= RIGHT SIDEBAR ================= */
+
+        .right-sidebar {
+            position: sticky;
+            top: 4.5rem;
+        }
+
+        .news-card {
+            padding: 1rem;
+        }
+
+        .news-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .news-heading h3 {
+            font-size: 1rem;
+        }
+
+        .news-heading i {
+            font-size: 1.1rem;
+        }
+
+        .news-item {
+            margin-bottom: 1rem;
+            padding-left: 0.8rem;
+            position: relative;
+        }
+
+        .news-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.3rem;
+            height: 0.45rem;
+            width: 0.45rem;
+            border: 1px solid #555;
+            border-radius: 50%;
+        }
+
+        .news-item h4 {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .news-item p {
+            font-size: 0.68rem;
+            color: #888;
+            margin-top: 0.25rem;
+        }
+
+        .show-more {
+            color: #666;
+            font-size: 0.78rem;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+        }
+
+        /* People Card */
+
+        .people-card {
+            padding: 1rem;
+        }
+
+        .people-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .person {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .person img {
+            width: 2.7rem;
+            height: 2.7rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .person-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .person-info h4 {
+            font-size: 0.78rem;
+        }
+
+        .person-info p {
+            font-size: 0.68rem;
+            color: #777;
+            margin-top: 0.2rem;
+        }
+
+        .connect-btn {
+            border: 1px solid #555;
+            border-radius: 2rem;
+            padding: 0.35rem 0.65rem;
+            background: white;
+            color: #555;
+            font-size: 0.72rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .connect-btn:hover {
+            background: #edf3f8;
+            border: 2px solid #333;
+            padding: calc(0.35rem - 1px) calc(0.65rem - 1px);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.7rem;
+            line-height: 1.8;
+            color: #888;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
         @media (max-width: 1100px) {
+
             header {
-                padding: 0 1rem;
+                padding: 0 1.5rem;
             }
 
-            header > div {
+            .header-left {
                 width: 25%;
             }
 
-            .boxes {
-                padding: 0.1rem 0.4rem;
+            .nav-item {
+                min-width: 3.5rem;
             }
 
             main {
-                grid-template-columns: 25% 75%;
+                grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+                gap: 1rem;
             }
 
-            main aside:last-child {
+            .right-sidebar {
                 display: none;
             }
         }
 
         @media (max-width: 768px) {
+
             header {
+                height: auto;
+                min-height: 3.75rem;
+                padding: 0.5rem 1rem;
                 flex-wrap: wrap;
-                padding: 0.5rem;
             }
 
-            header > div {
+            .header-left {
                 width: 100%;
-                justify-content: flex-start;
             }
 
             nav {
                 width: 100%;
-                justify-content: space-between;
                 overflow-x: auto;
+                justify-content: flex-start;
             }
 
-            .boxes {
-                padding: 0.4rem;
+            .nav-item {
+                min-width: 4rem;
                 flex-shrink: 0;
             }
 
             main {
-                grid-template-columns: 1fr;
+                display: flex;
+                flex-direction: column;
+                padding: 1rem;
+                margin: 0 auto;
+                gap: 0;
             }
 
-            main .container {
+            .left-sidebar,
+            .feed {
                 width: 100%;
+                position: static;
+            }
+
+            .profile-card {
+                margin-bottom: 0.625rem;
+            }
+
+            .analytics,
+            .premium,
+            .my-items {
+                display: none;
+            }
+
+            .post-options {
+                gap: 0.2rem;
+            }
+
+            .post-option {
+                font-size: 0.7rem;
+            }
+
+            .post-option i {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            header {
+                padding: 0.5rem;
+            }
+
+            main {
+                padding: 0.5rem;
+            }
+
+            .post-card,
+            .create-post {
+                padding: 0.75rem;
+            }
+
+            .action-btn {
+                font-size: 0.7rem;
+                gap: 0.25rem;
+            }
+
+            .post-option span {
+                display: none;
+            }
+
+            .post-options {
+                justify-content: space-around;
             }
         }
 
@@ -298,142 +768,517 @@
 
 <body>
 
-    <!-- Header -->
+    <!-- ================= HEADER ================= -->
+
     <header>
 
-        <div>
-            <i class="fa-brands fa-linkedin"></i>
+        <div class="header-left">
 
-            <div class="input_box">
+            <i class="fa-brands fa-linkedin linkedin-logo"></i>
+
+            <div class="search-box">
                 <i class="ri-search-line"></i>
                 <input type="text" placeholder="Search">
             </div>
+
         </div>
 
-        <!-- Navigation -->
         <nav>
 
-            <a href="#" class="boxes">
-                <span class="home-font">
-                    <i class="ri-home-5-fill"></i>
-                </span>
+            <a href="#" class="nav-item active">
+                <i class="ri-home-5-fill"></i>
                 <span>Home</span>
             </a>
 
-            <a href="#" class="boxes">
-                <span class="home-font">
-                    <i class="ri-group-line"></i>
-                </span>
-                <span>Network</span>
+            <a href="#" class="nav-item">
+                <i class="ri-group-line"></i>
+                <span>My Network</span>
             </a>
 
-            <a href="#" class="boxes">
-                <span class="home-font">
-                    <i class="ri-mail-open-line"></i>
-                </span>
+            <a href="#" class="nav-item">
+                <i class="ri-briefcase-line"></i>
                 <span>Jobs</span>
             </a>
 
-            <a href="#" class="boxes">
-                <span class="home-font">
-                    <i class="ri-message-3-line"></i>
-                </span>
-                <span>Message</span>
+            <a href="#" class="nav-item">
+                <i class="ri-message-3-line"></i>
+                <span>Messaging</span>
             </a>
 
-            <a href="#" class="boxes">
-                <span class="home-font">
-                    <i class="ri-notification-3-line"></i>
-                </span>
-                <span>Notification</span>
+            <a href="#" class="nav-item">
+                <i class="ri-notification-3-line"></i>
+                <span>Notifications</span>
             </a>
 
-            <a href="#" class="boxes">
-                <img class="logo" src="https://yt3.ggpht.com/yti/ANjgQV-nwZirt5-Hn5oOMmOU9uOA8t3wg8_bgBEhOC6K7V_Rhw=s88-c-k-c0x00ffffff-no-rj-mo" alt="Profile">
-                <span>Me <i class="ri-arrow-down-s-fill"></i></span>
-            </a>
-
-            <a href="#" class="boxes">
-                <span class="home-font">
-                    <i class="ri-menu-line"></i>
-                </span>
-                <span>For Business</span>
-            </a>
-
-            <a href="#" class="boxes">
-                <span class="home-font">
-                    <i class="ri-focus-2-line"></i>
-                </span>
-                <span>Advertise</span>
+            <a href="#" class="nav-item">
+                <img src="https://yt3.ggpht.com/yti/ANjgQV-nwZirt5-Hn5oOMmOU9uOA8t3wg8_bgBEhOC6K7V_Rhw=s88-c-k-c0x00ffffff-no-rj-mo" alt="Profile">
+                <span>Me</span>
             </a>
 
         </nav>
 
     </header>
 
-    <!-- Main Content -->
+    <!-- ================= MAIN CONTENT ================= -->
+
     <main>
-		<!-- Left Sidebar -->
-		<aside class="container left-section">
 
-			<div class="profile-card">
-				<div class="top_card">
-					<div class="cover-image">
-						<img class="banner_img" alt="banner_photo" src="https://media.licdn.com/dms/image/v2/D4D16AQHB6BmeTcqEcQ/profile-displaybackgroundimage-shrink_350_1400/B4DZ6NhVT8KQAU-/0/1780490786407?e=1796860800&v=beta&t=onwLQRp8yte8jo-qVahmAA8V5_m72cQUyyRqDXOZkzY">				
-						<div class="image_card">				
-							<img class="profile-image" alt="Profile" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g">
-						</div>
-					</div>
-				</div>
-				<div class="bottom_card">
-					<h3>Abuzar Ansari</h3>
-					<div>
-						<p class="headline">Computer Science Student | Aspiring Full-Stack Developer|</p>
-						<p class="city_name">Aurangabad, Maharashtra</p>
-					</div>			
-					<figure class="college">
-					  <img 
-						height="25"
-						width="25" 
-						alt="BAMU Logo"
-						src="https://media.licdn.com/dms/image/v2/D4D0BAQE2jngnVe0hdA/company-logo_200_200/company-logo_200_200/0/1698940156791?e=1797465600&v=beta&t=CO6Azrj57R3m5fkUJ3xq66SmQv1K-r6yrZCQajXeejU">
-					  <figcaption>Dr. Babasaheb Ambedkar Marathwada University (BAMU), Aurangabad</figcaption>
-					</figure>				 
-				</div>
+        <!-- LEFT SIDEBAR -->
 
-			</div>
+        <aside class="left-sidebar">
 
-			<div class="analytics-card">
+            <!-- Profile Card -->
 
-				<div>
-					<span>Profile viewers</span>
-					<strong>120</strong>
-				</div>
+            <div class="card profile-card">
 
-				<div>
-					<span>Post impressions</span>
-					<strong>250</strong>
-				</div>
+                <div class="profile-banner">
 
-			</div>
+                    <img src="https://media.licdn.com/dms/image/v2/D4D16AQHB6BmeTcqEcQ/profile-displaybackgroundimage-shrink_350_1400/B4DZ6NhVT8KQAU-/0/1780490786407?e=1796860800&v=beta&t=onwLQRp8yte8jo-qVahmAA8V5_m72cQUyyRqDXOZkzY" alt="Profile Banner">
 
-			<div class="items-card">
-				<i class="ri-bookmark-line"></i>
-				<span>My items</span>
-			</div>
+                    <div class="profile-photo">
 
-		</aside>
-        <!-- Main Feed -->
-        <section class="container">
-            Main Feed
+                        <img src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g" alt="Abuzar Profile">
+
+                    </div>
+
+                </div>
+
+                <div class="profile-info">
+
+                    <h3>Abuzar Ansari</h3>
+
+                    <p>
+                        Computer Science Student | Aspiring Full-Stack Developer
+                    </p>
+
+                    <p class="profile-location">
+                        Aurangabad, Maharashtra
+                    </p>
+
+                    <div class="college-info">
+
+                        <img src="https://media.licdn.com/dms/image/v2/D4D0BAQE2jngnVe0hdA/company-logo_200_200/company-logo_200_200/0/1698940156791?e=1797465600&v=beta&t=CO6Azrj57R3m5fkUJ3xq66SmQv1K-r6yrZCQajXeejU" alt="College Logo">
+
+                        <span>Dr. Babasaheb Ambedkar Marathwada University</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Analytics -->
+
+            <div class="card analytics">
+
+                <p>Analytics</p>
+
+                <div class="analytics-row">
+                    <span>Profile viewers</span>
+                    <strong>120</strong>
+                </div>
+
+                <div class="analytics-row">
+                    <span>Post impressions</span>
+                    <strong>250</strong>
+                </div>
+
+            </div>
+
+            <!-- Premium -->
+
+            <div class="card premium">
+
+                <p>Access exclusive tools and insights</p>
+
+                <strong>
+                    <i class="ri-vip-crown-fill" style="color:#c37d16"></i>
+                    Try Premium for ₹0
+                </strong>
+
+            </div>
+
+            <!-- My Items -->
+
+            <div class="card my-items">
+
+                <i class="ri-bookmark-line"></i>
+                <span>My items</span>
+
+            </div>
+
+        </aside>
+
+        <!-- ================= CENTER FEED ================= -->
+
+        <section class="feed">
+
+            <!-- Create Post -->
+
+            <div class="card create-post">
+
+                <div class="post-top">
+
+                    <img class="user-avatar"
+                    src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g"
+                    alt="Profile">
+
+                    <button class="post-input" id="createPostBtn">
+                        Start a post
+                    </button>
+
+                </div>
+
+                <div class="post-options">
+
+                    <button class="post-option">
+                        <i class="ri-image-line photo-icon"></i>
+                        <span>Photo</span>
+                    </button>
+
+                    <button class="post-option">
+                        <i class="ri-video-line video-icon"></i>
+                        <span>Video</span>
+                    </button>
+
+                    <button class="post-option">
+                        <i class="ri-calendar-event-line event-icon"></i>
+                        <span>Event</span>
+                    </button>
+
+                    <button class="post-option">
+                        <i class="ri-article-line article-icon"></i>
+                        <span>Write article</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Sort Bar -->
+
+            <div class="sort-bar">
+
+                <hr>
+
+                <span>Sort by: <strong>Top</strong></span>
+
+                <i class="ri-arrow-down-s-fill"></i>
+
+            </div>
+
+            <!-- Post 1 -->
+
+            <article class="card post-card">
+
+                <div class="post-header">
+
+                    <div class="post-user">
+
+                        <img class="user-avatar"
+                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100"
+                        alt="User">
+
+                        <div class="post-user-info">
+
+                            <h4>Rahul Sharma</h4>
+
+                            <p>Software Developer | Web Development</p>
+
+                            <p>2h · <i class="ri-earth-line"></i></p>
+
+                        </div>
+
+                    </div>
+
+                    <button class="post-menu">
+                        <i class="ri-more-fill"></i>
+                    </button>
+
+                </div>
+
+                <p class="post-description">
+                    Learning web development is a journey. Every day is an opportunity to improve your skills, build something new and become a better developer.
+
+                    <br><br>
+                    Keep learning. Keep building. Keep growing! 🚀
+
+                    <br><br>
+                    #WebDevelopment #Coding #Learning
+                </p>
+
+                <img class="post-image"
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000"
+                alt="Coding workspace">
+
+                <div class="post-stats">
+
+                    <span>
+                        <i class="ri-thumb-up-fill reaction-icons"></i>
+                        <span class="like-count">245</span> reactions
+                    </span>
+
+                    <span>32 comments · 12 reposts</span>
+
+                </div>
+
+                <div class="post-actions">
+
+                    <button class="action-btn like-btn">
+                        <i class="ri-thumb-up-line"></i>
+                        <span>Like</span>
+                    </button>
+
+                    <button class="action-btn comment-btn">
+                        <i class="ri-chat-1-line"></i>
+                        <span>Comment</span>
+                    </button>
+
+                    <button class="action-btn">
+                        <i class="ri-repeat-line"></i>
+                        <span>Repost</span>
+                    </button>
+
+                    <button class="action-btn">
+                        <i class="ri-send-plane-line"></i>
+                        <span>Send</span>
+                    </button>
+
+                </div>
+
+                <div class="comment-box">
+
+                    <input type="text" placeholder="Write a comment...">
+
+                    <button class="send-comment">Send</button>
+
+                </div>
+
+                <div class="comments-list"></div>
+
+            </article>
+
+            <!-- Post 2 -->
+
+            <article class="card post-card">
+
+                <div class="post-header">
+
+                    <div class="post-user">
+
+                        <img class="user-avatar"
+                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100"
+                        alt="User">
+
+                        <div class="post-user-info">
+
+                            <h4>Arjun Patel</h4>
+
+                            <p>Frontend Developer</p>
+
+                            <p>5h · <i class="ri-earth-line"></i></p>
+
+                        </div>
+
+                    </div>
+
+                    <button class="post-menu">
+                        <i class="ri-more-fill"></i>
+                    </button>
+
+                </div>
+
+                <p class="post-description">
+
+                    Just completed my new responsive website project using HTML, CSS and JavaScript!
+
+                    <br><br>
+
+                    Responsive design makes websites accessible across different screen sizes. 💻
+
+                    <br><br>
+
+                    #HTML #CSS #JavaScript #Frontend
+
+                </p>
+
+                <img class="post-image"
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000"
+                alt="Team working">
+
+                <div class="post-stats">
+
+                    <span>
+                        <i class="ri-thumb-up-fill reaction-icons"></i>
+                        <span class="like-count">128</span> reactions
+                    </span>
+
+                    <span>18 comments · 5 reposts</span>
+
+                </div>
+
+                <div class="post-actions">
+
+                    <button class="action-btn like-btn">
+                        <i class="ri-thumb-up-line"></i>
+                        <span>Like</span>
+                    </button>
+
+                    <button class="action-btn comment-btn">
+                        <i class="ri-chat-1-line"></i>
+                        <span>Comment</span>
+                    </button>
+
+                    <button class="action-btn">
+                        <i class="ri-repeat-line"></i>
+                        <span>Repost</span>
+                    </button>
+
+                    <button class="action-btn">
+                        <i class="ri-send-plane-line"></i>
+                        <span>Send</span>
+                    </button>
+
+                </div>
+
+                <div class="comment-box">
+
+                    <input type="text" placeholder="Write a comment...">
+
+                    <button class="send-comment">Send</button>
+
+                </div>
+
+                <div class="comments-list"></div>
+
+            </article>
+
         </section>
 
-        <!-- Right Sidebar -->
-        <aside class="container">
-            Right Sidebar
+        <!-- ================= RIGHT SIDEBAR ================= -->
+
+        <aside class="right-sidebar">
+
+            <!-- News -->
+
+            <div class="card news-card">
+
+                <div class="news-heading">
+
+                    <h3>LinkedIn News</h3>
+
+                    <i class="ri-information-line"></i>
+
+                </div>
+
+                <div class="news-item">
+
+                    <h4>Technology skills are in demand</h4>
+
+                    <p>Top news · 2,450 readers</p>
+
+                </div>
+
+                <div class="news-item">
+
+                    <h4>India's startup ecosystem grows</h4>
+
+                    <p>Business · 1,820 readers</p>
+
+                </div>
+
+                <div class="news-item">
+
+                    <h4>AI is changing the workplace</h4>
+
+                    <p>Technology · 980 readers</p>
+
+                </div>
+
+                <div class="news-item">
+
+                    <h4>New opportunities for freshers</h4>
+
+                    <p>Careers · 760 readers</p>
+
+                </div>
+
+                <button class="show-more">
+                    Show more <i class="ri-arrow-down-s-line"></i>
+                </button>
+
+            </div>
+
+            <!-- People You May Know -->
+
+            <div class="card people-card">
+
+                <h3>People you may know</h3>
+
+                <div class="person">
+
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Person">
+
+                    <div class="person-info">
+                        <h4>Mohammed Ali</h4>
+                        <p>Web Developer</p>
+                    </div>
+
+                    <button class="connect-btn">+ Follow</button>
+
+                </div>
+
+                <div class="person">
+
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Person">
+
+                    <div class="person-info">
+                        <h4>Priya Sharma</h4>
+                        <p>UI/UX Designer</p>
+                    </div>
+
+                    <button class="connect-btn">+ Follow</button>
+
+                </div>
+
+                <div class="person">
+
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Person">
+
+                    <div class="person-info">
+                        <h4>Ahmed Khan</h4>
+                        <p>Software Engineer</p>
+                    </div>
+
+                    <button class="connect-btn">+ Follow</button>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+
+            <div class="footer">
+
+                About · Accessibility · Help Center
+
+                <br>
+
+                Privacy & Terms · Advertising
+
+                <br><br>
+
+                LinkedIn Clone © 2026
+
+            </div>
+
         </aside>
 
     </main>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    
 
 </body>
 </html>
