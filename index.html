@@ -1,1056 +1,1083 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>LinkedIn Responsive Website</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>LinkedIn Responsive Website</title>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+		<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
 
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-	<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
-
-	<style>
-		:root {
-			--blue: #0a66c2;
-			--bg: #f4f2ee;
-			--text: #191919;
-			--muted: #666;
-			--border: #e0dfdc;
-		}
-
-		*{
-			margin: 0;
-			padding: 0;
-			
-		}
-
-		body {
-			font-family: Arial, Helvetica, sans-serif;
-			background: var(--bg);
-			color: var(--text);
-		}
-
-		a { text-decoration: none; color: inherit; }
-		img { max-width: 100%; display: block; }
-		figure { margin: 0; }
-
-		.card {
-			background: #fff;
-			border: 1px solid var(--border);
-			border-radius: 10px;
-		}
-
-		/* ---------- Header ---------- */
-		header {
-
-
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 1rem;
-			border-bottom: 1px solid var(--border); 
-			padding:0rem 4.8rem;
-			background:#fff;
-			background:white;
-		}
-
-		.header-left {
-			display: flex;
-			align-items: center;
-			gap: 0.5rem;
-			flex: 1;
-			max-width: 320px;
-			background:#fff;
-		}
-
-		.fa-linkedin { color: var(--blue); font-size: 2.5rem; }
-
-		.input_box {
-			display: flex;
-			align-items: center;
-			gap: 0.4rem;
-			width: 100%;
-			padding-left: 0.5rem;
-			border: 1px solid gray;
-			border-radius: 20px;
-		}
-
-		.input_box input {
-			width: 100%;
-			padding: 0.6rem 0.2rem;
-			border: none;
-			outline: none;
-			border-radius: 20px;
-			background: transparent;
-		}
-
-		.input_box:hover { background: rgba(147, 168, 168, 0.2); }
-
-		nav { display: flex; flex-shrink: 0; }
-
-		.boxes {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: center;
-			padding: 0.4rem 0.85rem;
-			font-size: 0.8rem;
-			color: #555;
-		}
-
-		.boxes:hover { color: #000; }
-		.home-font { font-size: 1.5rem; line-height: 1; }
-
-		.logo {
-			width: 26px;
-			height: 26px;
-			border-radius: 50%;
-			object-fit: cover;
-			background: #b8c4d0;
-		}
-
-		/* ---------- Main layout ---------- */
-		main {
-			display: grid;
-			grid-template-columns: 225px minmax(0, 1fr) 300px;
-			gap: 1.8rem;
-			max-width: 1128px;
-			margin: 0 auto;
-			padding:1.3rem 0rem;
-		}
-
-		aside, section { display: flex; flex-direction: column; gap: 10px; }
-		.cover-image {
-			height: auto;			
-		}
-		.banner_img { width: 100%; height: 100%; object-fit: cover;border-top-left-radius:10px;border-top-right-radius:10px;}
-
-		.profile-top { padding: 0 1rem; margin-top: -2.2rem; }
-
-		.profile-image {
-			width: 4.5rem;
-			height: 4.5rem;
-			border-radius: 50%;
-			border: 2px solid #fff;
-			object-fit: cover;
-			background: #b8c4d0;
-		}
-
-		.bottom_card { padding: 0.6rem 1rem 1rem; }
-		.bottom_card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
-		.headline { font-size: 0.8rem; color: #545454; line-height: 1.1rem; }
-		.city_name { font-size: 0.75rem; color: #888; line-height: 1.1rem; margin: 0.3rem 0 0.7rem; }
-
-		.college {
-			display: flex;
-			align-items: center;
-			gap: 0.6rem;
-			font-size: 12px;
-			font-weight: bold;
-			color: #555;
-		}
-
-		.college img { width: 25px; height: 25px; flex-shrink: 0; background: #ddd; }
-
-		.access_tool { padding: 12px 15px; }
-		.access_tool p { font-size: 0.8rem; color: #777; margin-bottom: 0.6rem; }
-
-		.try_sales { display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; }
-		.brown_icon { width: 0.8rem; height: 0.8rem; background: #c37d16; border-radius: 2px; }
-
-		.analytics-card {
-			display: flex; 
-			flex-direction: column;
-			gap: 2rem;
-			padding: 12px 15px;
-			font-size: 13px; 			
-		}
-		.analytics-card div { display: flex; justify-content: space-between; }
-		.analytics-card strong { color: var(--blue); }
-
-		.items-card { display: flex; align-items: center; gap: 10px; padding: 15px; font-size: 13px; font-weight: bold; color: #555; }
-
-		/* ---------- Feed ---------- */
-		.avatar {
-			width: 48px;
-			height: 48px;
-			border-radius: 50%;
-			flex-shrink: 0;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: #fff;
-			font-weight: bold;
-			background: var(--blue);
-			object-fit: cover;
-		}
-
-		.start-post { padding: 12px 16px; }
-		.start-row { display: flex; gap: 10px; align-items: center; }
-
-		.start-btn {
-			flex: 1;
-			padding: 0.85rem 1rem;
-			border: 1px solid #aaa;
-			border-radius: 30px;
-			color: #555;
-			font-weight: bold;
-			font-size: 0.9rem;
-		}
-
-		.start-btn:hover { background: #f3f3f3; }
-
-		.post-actions { display: flex; justify-content: space-around; margin-top: 8px; font-size: 0.85rem; font-weight: bold; color: #555; }
-		.post-actions span { display: flex; align-items: center; gap: 6px; padding: 8px; }
-
-		.post-actions .p-photo i { color: #378fe9; }
-		.post-actions .p-video i { color: #5f9b41; }
-		.post-actions .p-article i { color: #e16745; }
-
-		.post-head { display: flex; gap: 10px; padding: 12px 16px 6px; }
-		.post-head strong { font-size: 0.9rem; display: block; }
-		.post-head small { color: var(--muted); font-size: 0.75rem; display: block; line-height: 1.2rem; }
-
-		.post-text { padding: 4px 16px 12px; font-size: 0.9rem; line-height: 1.4rem; }
-		.post-img { height: auto; }                       /* no fixed height */
-		.post-img img {
-			width: 100%;
-			height: auto;                                  /* keeps the real aspect ratio */
-			max-height: 600px;
-			object-fit: cover;
-		}
-		.post-stats { display: flex; justify-content: space-between; padding: 8px 16px; font-size: 0.75rem; color: var(--muted); border-bottom: 1px solid var(--border); }
-
-		.post-buttons { display: flex; justify-content: space-around; padding: 4px 8px; }
-		.post-buttons span { display: flex; align-items: center; gap: 6px; padding: 10px 8px; font-size: 0.85rem; font-weight: bold; color: #555; border-radius: 6px; }
-		.post-buttons span:hover { background: #f3f3f3; }
-
-		/* ---------- Right sidebar ---------- */
-		.panel { padding: 14px 16px; }
-		.panel h4 { font-size: 1rem; margin-bottom: 0.8rem; }
-		.right-sidebar{position:sticky;top:-200px }
-		.news-item { margin-bottom: 0.8rem; font-size: 0.85rem; font-weight: bold; }
-		.news-item small { display: block; font-weight: normal; color: var(--muted); font-size: 0.72rem; margin-top: 2px; }
-
-		.person { display: flex; gap: 10px; margin-bottom: 1rem; }
-		.person .avatar { width: 44px; height: 44px; font-size: 0.9rem; }
-		.person strong { font-size: 0.88rem; display: block; }
-		.person small { font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 6px; }
-
-		.connect-btn {
-			display: inline-block;
-			padding: 4px 14px;
-			border: 1px solid #555;
-			border-radius: 20px;
-			font-size: 0.8rem;
-			font-weight: bold;
-			color: #555;
-		}
-
-		.connect-btn:hover { background: #f3f3f3; }
-
-		footer { text-align: center; font-size: 0.7rem; color: var(--muted); padding: 0.5rem; }
-
-
-			.aside_right
-			{
-				display:flex;
-				flex-direction:column;
-				gap:10px;
-			}
-			.aside_right_box1,.aside_right_box2
-			{
-				display:flex;
-				flex-direction:column;
-				padding:15px;
-				background-color:white;
-			}				
-			.linkedin_news
-			{
-				display:flex;
-				align-items:center;
-				justify-content:space-between;
-				width:100%;
-				margin-bottom:10px;
-			}
-			.linkedin_news_name
-			{
-				font-size:20px;
-				font-weight:550;
-				color:#444;
-			}
-			.top_stories
-			{
-				font-size:16.5px;
-				color:#444;
-				font-weight:555;
-			}
-			.storie1,.show_line
-			{
-				display:flex;
-				align-items:center;
-				flex-direction:column;
-				justify-content:left;
-				width:100%;
-				margin-bottom:20px;
-			}
-			.line1,.line2
-			{
-				width:100%;
-				display:flex;
-				align-items:center;
-			}
-			.line1 span
-			{
-				font-size:14px;
-				font-weight:bold;
-				color:#444;		
-			}
-			.line2 span
-			{
-				font-size:12px;
-				color:#444;				
-			}
-			.show_line
-			{
-				margin-bottom:0px;
-			}
-			.puzzle_box
-			{
-				width:30px;
-				height:30px;
-				background-color:red;
-				border:1px solid black;
-			}
-			.aside_right_box3
-			{
-				position: sticky;
-				top: 70px;
-				z-index:-1;
-			}							
-			.aside_right_box2
-			{
-				background-color:white;
-				border-radius:10px;
-			}
-			.puzzle_title
-			{
-				font-size:20px;
-				font-weight:550;
-				color:#1F1F1F;
-			}
-			.puzzle_item
-			{
-				height:58px;
-				display:flex;
-				align-items:center;
-				padding:px 10px;
-				cursor:pointer;
-			}
-			.puzzle_item:hover
-			{
-				background-color:#eeeeee;
-			}
-			.puzzle_icon
-			{
-				width:25px;
-				height:25px;
-				border-radius:7px;
-				margin-right:10px;
-				display:flex;
-				justify-content:center;
-				align-items:center;
-				font-size:25px;
-				background:blue;
-			}
-			.zip_icon
-			{
-				background-color:#ff6b2c;
-				border:2px solid #333;
-			}
-			.wend_icon
-			{
-				background-color:#f4d44d;
-				border:2px solid #333;
-			}
-			.patch_icon
-			{
-				background-color:#e5f0ff;
-				border:2px solid #333;
-			}
-			.sudoku_icon
-			{
-				background-color:#d8f5e5;
-				border:2px solid #333;
-			}
-			.puzzle_info{
-				flex:1;
-			}
-			.puzzle_name{
-				font-size:14px;
-				color:#333;
-				margin-bottom:2px;
+		<style>
+			:root {
+				--blue: #0a66c2;
+				--bg: #f4f2ee;
+				--text: #191919;
+				--muted: #666;
+				--border: #e0dfdc;
 			}
 
-			.puzzle_description
-			{
-				font-size:14px;
-				color:#777;
+			*{
+				margin: 0;
+				padding: 0;
 			}
-			.puzzle_arrow{
-				font-size:25px;
-				color:#222;
+			body {
+				font-family: Arial, Helvetica, sans-serif;
+				background: var(--bg);
+				color: var(--text);
 			}
-			.puzzle_show_more
-			{
-				padding-top:10px;
-				font-size:15px;
-				font-weight:550;
-				color:#383737;
-				cursor:pointer;
+
+			a { text-decoration: none; color: inherit; }
+			img { max-width: 100%; display: block; }
+			figure { margin: 0; }
+
+			.card {
+				background: #fff;
+				border: 1px solid var(--border);
+				border-radius: 10px;
 			}
-			.puzzle_show_more i
-			{
-				font-size:22px;
-				margin-left:5px;
-			}
-			.premium_ad
-			{				
-				background-color:white;
-				border:1px solid #C8C8C8;
-				box-sizing:border-box;
-				padding:10px 15px 20px;
-				text-align:center;
-				position:relative;
-				margin-bottom:18px;
-			}
-			.ad_title
-			{
-				display:flex;
-				justify-content:flex-end;
-				align-items:center;
-				gap:8px;
-				font-size:14px;
-				color:#444;
-			}
-			.ad_title i
-			{
-				font-size:20px;
-			}
-			.premium_text{
-				font-size:14px;
-				line-height:23px;
-				color:#777;
-				margin-top:-2px;
-			}
-			.premium_text2
-			{
-				font-size:14px;
-				color:black;
-			}
-			.premium_profile{
-				display:flex;
-				justify-content:center;
-				align-items:center;
-				gap:25px;
-				margin-top:10px;
-			}
-			.premium_profile img
-			{
-				width:75px;
-				height:75px;
-				border-radius:50%;
-				object-fit:cover;
-			}
-			.premium_logo
-			{
-				font-size:14px;
-				font-weight:550;
-				display:flex;
-				align-items:center;
-				gap:6px;
-			}
-			.premium_logo span
-			{
-				width:15px;
-				height:15px;
-				background-color:#E7A91B;
-				display:inline-block;
-				transform:rotate(45deg);
-			}
-			.premium_message{
-				font-size:14px;
-				line-height:29px;
-				color:#555;
-				margin-top:20px;
-			}
-			.try_free
-			{
-				margin-top:16px;
-				padding:5px 14px;
-				border:1.5px solid #0A66C2;
-				border-radius:25px;
-				background-color:white;
-				color:#0A66C2;
-				font-size:14px;
-				cursor:pointer;
-			}
-			.try_free:hover
-			{
-				background-color:#E8F3FF;
-			}			
-			.right_footer{
-				text-align:center;
-				color:#666;
-				font-size:12px;
-			}
-			.footer_links{
-				display:flex;
-				justify-content:center;
-				align-items:center;
-				flex-wrap:wrap;
-				gap:16px;
-				line-height:20px;
-				background-color:#F4F2EE;				
-			}
-			.footer_links a
-			{
-				text-decoration:none;
-				color:#666;
-				font-size:12px;
-			}
-			.footer_links a:hover{
-				text-decoration:underline;
-				color:#0A66C2;
-			}
-			.footer_links i{
-				font-size:12px;
-				margin-left:3px;
-			}
-			.copyright{
-				display:flex;
-				justify-content:center;
-				align-items:center;
-				gap:12px;
-				margin-top:28px;
-				color:#222;
-			}
-			.linkedin_text{
-				color:#0A66C2;
-				font-size:16px;
-				font-weight:bold;
-			}
-			.linkedin_text span{
-				background-color:#0A66C2;
-				color:white;
-				padding:0 2px;
-			}
-			.linkedin_corporation
-			{
-				font-size:14px;
-			}
-			.search-icon{
-				display:none;
-			}			
-		@media (max-width: 1024px) {
+
+			/* ---------- Header ---------- */
 			header {
-				padding: 0 1rem;				
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				border-bottom: 1px solid var(--border); 
+				padding:0rem 4.8rem;
+				background:#fff;
+				position:sticky;
+				top:0;
+				z-index:100;
 			}
-			.boxes {
-				display:flex;
-				align-items:center;
-				padding: 0.7rem 1.4rem; 
-			}
-			main {
-				grid-template-columns: 225px minmax(0, 1fr);
-				padding:1.3rem 1.3rem; 
-			}			
-			.search-icon {
-				display: none; 
-			}
-			.boxes span:not(.home-font) {
-			  display:none;
-			}
-			.right_bar {
-				grid-column: 2 / 3;
-			}	
-		}
-		@media (max-width:960px){
-			.input_box{
-				display:none;
-			}
-			.search-icon{
-				display:block;
-				font-size:23px;
-				font-weight:bold;
-				margin-left:5%;
-			}
-			.premium_ad{
-				max-width:70%;
-			}
-			.aside_right_box3{
-				background:red;
-				display:flex;
-				align-items:center;
-				flex-direction:column;
 
+			.header-left {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				flex: 1;
+				max-width: 320px;
+				background:#fff;			
 			}
-			.right_bar {
-				grid-column: 2;
+
+			.fa-linkedin { color: var(--blue); font-size: 2.5rem; }
+
+			.input_box {
+				display: flex;
+				align-items: center;
+				gap: 0.4rem;
+				width: 100%;
+				padding-left: 0.5rem;
+				border: 1px solid gray;
+				border-radius: 20px;
+			}
+
+			.input_box input {
+				width: 100%;
+				padding: 0.6rem 0.2rem;
+				border: none;
+				outline: none;
+				border-radius: 20px;
+				background: transparent;
+			}
+
+			.input_box:hover { background: rgba(147, 168, 168, 0.2); }
+
+			nav { display: flex; flex-shrink: 0;  }
+			.home{
+				border-bottom:2px solid black;
 			}			
-		}
-		@media (max-width: 767px)
-		{
-			.post-img {
-				height: auto;
+
+			.boxes {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				padding: 0.4rem 0.85rem;
+				font-size: 0.8rem;
+				color: #555;
 			}
+
+			.boxes:hover { color: #000; }
+			.home-font { font-size: 1.5rem; line-height: 1; }
+
+			.logo {
+				width: 26px;
+				height: 26px;
+				border-radius: 50%;
+				object-fit: cover;
+				background: #b8c4d0;
+			}
+
+			/* ---------- Main layout ---------- */
+			main {
+				display: grid;
+				grid-template-columns: 225px minmax(0, 1fr) 300px;
+				gap: 1.8rem;
+				max-width: 1128px;
+				margin: 0 auto;
+				padding:1.3rem 0rem;
+			}
+
+			aside, section { display: flex; flex-direction: column; gap: 10px; }
+			.cover-image {
+				height: auto;			
+			}
+			.banner_img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-top-left-radius:10px;
+				border-top-right-radius:10px;
+			}
+
+			.profile-top {
+				padding: 0 1rem;
+				margin-top: -2.2rem; 
+			}
+
+			.profile-image {
+				width: 4.5rem;
+				height: 4.5rem;
+				border-radius: 50%;
+				border: 2px solid #fff;
+				object-fit: cover;
+				background: #b8c4d0;
+			}
+
+			.bottom_card {
+				padding: 0.6rem 1rem 1rem;
+			}
+			.bottom_card h3 {
+				font-size: 1rem;
+				margin-bottom: 0.3rem;
+			}
+			.headline {
+				font-size: 0.8rem; 
+				color: #545454;
+				line-height: 1.1rem;
+			}
+			.city_name {
+				font-size: 0.75rem;
+				color: #888; 
+				line-height: 1.1rem;
+				margin: 0.3rem 0 0.7rem;
+			}
+			.college {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+				font-size: 12px;
+				font-weight: bold;
+				color: #555;
+			}
+
+			.college img { width: 25px; height: 25px; flex-shrink: 0; background: #ddd; }
+
+			.access_tool { padding: 12px 15px; }
+			.access_tool p { font-size: 0.8rem; color: #777; margin-bottom: 0.6rem; }
+
+			.try_sales { display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; }
+			.brown_icon { width: 0.8rem; height: 0.8rem; background: #c37d16; border-radius: 2px; }
+
+			.analytics-card {
+				display: flex; 
+				flex-direction: column;
+				gap: 2rem;
+				padding: 12px 15px;
+				font-size: 13px; 			
+			}
+			.analytics-card div { display: flex; justify-content: space-between; }
+			.analytics-card strong { color: var(--blue); }
+
+			.items-card { display: flex; align-items: center; gap: 10px; padding: 15px; font-size: 13px; font-weight: bold; color: #555; }
+
+			/* ---------- Feed ---------- */
+			.avatar {
+				width: 48px;
+				height: 48px;
+				border-radius: 50%;
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #fff;
+				font-weight: bold;
+				background: var(--blue);
+				object-fit: cover;
+			}
+
+			.start-post { padding: 12px 16px; }
+			.start-row { display: flex; gap: 10px; align-items: center; }
+
+			.start-btn {
+				flex: 1;
+				padding: 0.85rem 1rem;
+				border: 1px solid #aaa;
+				border-radius: 30px;
+				color: #555;
+				font-weight: bold;
+				font-size: 0.9rem;
+			}
+
+			.start-btn:hover { background: #f3f3f3; }
+
+			.post-actions { display: flex; justify-content: space-around; margin-top: 8px; font-size: 0.85rem; font-weight: bold; color: #555; }
+			.post-actions span { display: flex; align-items: center; gap: 6px; padding: 8px; }
+
+			.post-actions .p-photo i { color: #378fe9; }
+			.post-actions .p-video i { color: #5f9b41; }
+			.post-actions .p-article i { color: #e16745; }
+
+			.post-head { display: flex; gap: 10px; padding: 12px 16px 6px; }
+			.post-head strong { font-size: 0.9rem; display: block; }
+			.post-head small { color: var(--muted); font-size: 0.75rem; display: block; line-height: 1.2rem; }
+
+			.post-text { padding: 4px 16px 12px; font-size: 0.9rem; line-height: 1.4rem; }
+			.post-img { height: auto; }                       /* no fixed height */
 			.post-img img {
 				width: 100%;
-				height: auto;
-				object-fit: contain;
-			}		
-			header{
-				padding: 0.5rem 0.8rem;
-				width:100%;
+				height: auto;                                  /* keeps the real aspect ratio */
+				max-height: 600px;
+				object-fit: cover;
 			}
-			.header-left
-			{ 
-				max-width: none;
- 			}	
-			nav{
-				position: fixed;
-				bottom: 0;
-				left: 0;
-				right: 0;
-				justify-content: space-around;
-				background: #fff;
-				border-top: 1px solid var(--border);
+			.post-stats { display: flex; justify-content: space-between; padding: 8px 16px; font-size: 0.75rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+
+			.post-buttons { display: flex; justify-content: space-around; padding: 4px 8px; }
+			.post-buttons span { display: flex; align-items: center; gap: 6px; padding: 10px 8px; font-size: 0.85rem; font-weight: bold; color: #555; border-radius: 6px; }
+			.post-buttons span:hover { background: #f3f3f3; }
+
+			/* ---------- Right sidebar ---------- */
+			.panel { padding: 14px 16px; }
+			.panel h4 { font-size: 1rem; margin-bottom: 0.8rem; }
+			.news-item { margin-bottom: 0.8rem; font-size: 0.85rem; font-weight: bold; }
+			.news-item small { display: block; font-weight: normal; color: var(--muted); font-size: 0.72rem; margin-top: 2px; }
+
+			.person { display: flex; gap: 10px; margin-bottom: 1rem; }
+			.person .avatar { width: 44px; height: 44px; font-size: 0.9rem; }
+			.person strong { font-size: 0.88rem; display: block; }
+			.person small { font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 6px; }
+
+			.connect-btn {
+				display: inline-block;
+				padding: 4px 14px;
+				border: 1px solid #555;
+				border-radius: 20px;
+				font-size: 0.8rem;
+				font-weight: bold;
+				color: #555;
 			}
 
-			.boxes { flex: 1; padding: 0.4rem 0; font-size: 0.65rem; }
-			.home-font { font-size: 1.35rem; }
-			
-			.desktop-only { display: none; }
+			.connect-btn:hover { background: #f3f3f3; }
 
-			main {
-				grid-template-columns: 1fr;
-				padding: 0.6rem 0.5rem 5rem;
-				gap: 0.6rem; 
-				width:100%;
+			footer { text-align: center; font-size: 0.7rem; color: var(--muted); padding: 0.5rem; }
+
+
+				.aside_right
+				{
+					display:flex;
+					flex-direction:column;
+					gap:10px;
+				}
+				.aside_right_box1,.aside_right_box2
+				{
+					display:flex;
+					flex-direction:column;
+					padding:15px;
+					background-color:white;
+				}				
+				.linkedin_news
+				{
+					display:flex;
+					align-items:center;
+					justify-content:space-between;
+					width:100%;
+					margin-bottom:10px;
+				}
+				.linkedin_news_name
+				{
+					font-size:20px;
+					font-weight:550;
+					color:#444;
+				}
+				.top_stories
+				{
+					font-size:16.5px;
+					color:#444;
+					font-weight:555;
+				}
+				.storie1,.show_line
+				{
+					display:flex;
+					align-items:center;
+					flex-direction:column;
+					justify-content:left;
+					width:100%;
+					margin-bottom:20px;
+				}
+				.line1,.line2
+				{
+					width:100%;
+					display:flex;
+					align-items:center;
+				}
+				.line1 span
+				{
+					font-size:14px;
+					font-weight:bold;
+					color:#444;		
+				}
+				.line2 span
+				{
+					font-size:12px;
+					color:#444;				
+				}
+				.show_line
+				{
+					margin-bottom:0px;
+				}
+				.puzzle_box
+				{
+					width:30px;
+					height:30px;
+					background-color:red;
+					border:1px solid black;
+				}
+				.aside_right_box3
+				{
+					position: sticky;
+					top: 70px;
+				}							
+				.aside_right_box2
+				{
+					background-color:white;
+					border-radius:10px;
+				}
+				.puzzle_title
+				{
+					font-size:20px;
+					font-weight:550;
+					color:#1F1F1F;
+				}
+				.puzzle_item
+				{
+					height:58px;
+					display:flex;
+					align-items:center;
+					padding:0px 10px;
+					cursor:pointer;
+				}
+				.puzzle_item:hover
+				{
+					background-color:#eeeeee;
+				}
+				.puzzle_icon
+				{
+					width:25px;
+					height:25px;
+					border-radius:7px;
+					margin-right:10px;
+					display:flex;
+					justify-content:center;
+					align-items:center;
+					font-size:25px;
+					background:blue;
+				}
+				.zip_icon
+				{
+					background-color:#ff6b2c;
+					border:2px solid #333;
+				}
+				.wend_icon
+				{
+					background-color:#f4d44d;
+					border:2px solid #333;
+				}
+				.patch_icon
+				{
+					background-color:#e5f0ff;
+					border:2px solid #333;
+				}
+				.sudoku_icon
+				{
+					background-color:#d8f5e5;
+					border:2px solid #333;
+				}
+				.puzzle_info{
+					flex:1;
+				}
+				.puzzle_name{
+					font-size:14px;
+					color:#333;
+					margin-bottom:2px;
+				}
+
+				.puzzle_description
+				{
+					font-size:14px;
+					color:#777;
+				}
+				.puzzle_arrow{
+					font-size:25px;
+					color:#222;
+				}
+				.puzzle_show_more
+				{
+					padding-top:10px;
+					font-size:15px;
+					font-weight:550;
+					color:#383737;
+					cursor:pointer;
+				}
+				.puzzle_show_more i
+				{
+					font-size:22px;
+					margin-left:5px;
+				}
+				.premium_ad
+				{				
+					background-color:white;
+					border:1px solid #C8C8C8;
+					box-sizing:border-box;
+					padding:10px 15px 20px;
+					text-align:center;
+					position:relative;
+					margin-bottom:18px;
+				}
+				.ad_title
+				{
+					display:flex;
+					justify-content:flex-end;
+					align-items:center;
+					gap:8px;
+					font-size:14px;
+					color:#444;
+				}
+				.ad_title i
+				{
+					font-size:20px;
+				}
+				.premium_text{
+					font-size:14px;
+					line-height:23px;
+					color:#777;
+					margin-top:-2px;
+				}
+				.premium_text2
+				{
+					font-size:14px;
+					color:black;
+				}
+				.premium_profile{
+					display:flex;
+					justify-content:center;
+					align-items:center;
+					gap:25px;
+					margin-top:10px;
+				}
+				.premium_profile img
+				{
+					width:75px;
+					height:75px;
+					border-radius:50%;
+					object-fit:cover;
+				}
+				.premium_logo
+				{
+					font-size:14px;
+					font-weight:550;
+					display:flex;
+					align-items:center;
+					gap:6px;
+				}
+				.premium_logo span
+				{
+					width:15px;
+					height:15px;
+					background-color:#E7A91B;
+					display:inline-block;
+					transform:rotate(45deg);
+				}
+				.premium_message{
+					font-size:14px;
+					line-height:29px;
+					color:#555;
+					margin-top:20px;
+				}
+				.try_free
+				{
+					margin-top:16px;
+					padding:5px 14px;
+					border:1.5px solid #0A66C2;
+					border-radius:25px;
+					background-color:white;
+					color:#0A66C2;
+					font-size:14px;
+					cursor:pointer;
+				}
+				.try_free:hover
+				{
+					background-color:#E8F3FF;
+				}			
+				.right_footer{
+					text-align:center;
+					color:#666;
+					font-size:12px;
+				}
+				.footer_links{
+					display:flex;
+					justify-content:center;
+					align-items:center;
+					flex-wrap:wrap;
+					gap:16px;
+					line-height:20px;
+					background-color:#F4F2EE;				
+				}
+				.footer_links a
+				{
+					text-decoration:none;
+					color:#666;
+					font-size:12px;
+				}
+				.footer_links a:hover{
+					text-decoration:underline;
+					color:#0A66C2;
+				}
+				.footer_links i{
+					font-size:12px;
+					margin-left:3px;
+				}
+				.copyright{
+					display:flex;
+					justify-content:center;
+					align-items:center;
+					gap:12px;
+					margin-top:28px;
+					color:#222;
+				}
+				.linkedin_text{
+					color:#0A66C2;
+					font-size:16px;
+					font-weight:bold;
+				}
+				.linkedin_text span{
+					background-color:#0A66C2;
+					color:white;
+					padding:0 2px;
+				}
+				.linkedin_corporation
+				{
+					font-size:14px;
+				}
+				.search-icon{
+					display:none;
+				}			
+			@media (max-width: 1024px) {
+				header {
+					padding: 0 1rem;				
+				}
+				.boxes {
+					display:flex;
+					align-items:center;
+					padding: 0.7rem 1.4rem; 
+				}
+				main {
+					grid-template-columns: 225px minmax(0, 1fr);
+					padding:1.3rem;								
+				}			
+				.search-icon {
+					display: none; 
+				}
+				.boxes span:not(.home-font) {
+				  display:none;
+				}
+				.right_bar {
+					grid-column: 2;
+					width: 100%;
+				}				
 			}
-			.right_bar {
-				grid-column: 1;
-			}	
-			.post-img { height: 180px; }
-		}
-	</style>
+			@media (max-width:960px){
+				.input_box{
+					display:none;
+				}
+				.header-left {
+					display: flex;
+					align-items: center;
+					gap: 1rem;
+				}
+
+				.search-icon {
+					display: block;
+					font-size: 23px;
+				}
+				.premium_ad{
+					max-width:70%;
+				}
+				.aside_right_box3{
+					display:flex;
+					align-items:center;
+					flex-direction:column;
+
+				}
+				.right_bar {
+					grid-column: 2;
+				}			
+			}
+			@media (max-width: 767px)
+			{
+				body {
+					padding-bottom: 3rem;
+				}
+				.post-img {
+					height: auto;
+				}
+				.post-img img {
+					width: 100%;
+					height: auto;
+					max-width:400px;
+					object-fit: contain;
+				}		
+				header{
+					padding: 0.5rem 0.8rem;
+					width:100%;
+				}
+				.header-left
+				{ 
+					max-width: none;
+				}	
+				nav{
+					position: fixed;
+					bottom: 0;
+					left: 0;
+					right: 0;
+					justify-content: space-around;
+					background: #fff;
+					border-top: 1px solid var(--border);
+				}
+				.boxes { flex: 1; padding: 0.4rem 0; font-size: 0.65rem; }
+				.home-font { font-size: 1.35rem; }
+				
+				.desktop-only { display: none; }
+
+				main {
+					grid-template-columns: 1fr;
+					padding: 0.6rem 0.5rem;
+					gap: 0.6rem; 
+					width:100%;
+					
+				}
+				.right_bar {
+					grid-column: 1;
+				}	
+				.post-img { height: 180px; }
+			}					
+		</style>
 	</head>
-
+	
 	<body>
-
-	<!-- Header -->
-	<header>
-		<div class="header-left">
-			<i class="fa-brands fa-linkedin" aria-label="LinkedIn"></i>
-			<div class="input_box">
-				<i class="ri-search-line"></i>
-				<input type="text" placeholder="Search" aria-label="Search">
-			</div>
-			<i class="ri-search-line search-icon"></i>
-		</div>
-
-		<nav>
-			<a href="#" class="boxes">
-				<span class="home-font"><i class="ri-home-5-fill"></i></span>
-				<span>Home</span>
-			</a>
-			<a href="#" class="boxes">
-				<span class="home-font"><i class="ri-group-line"></i></span>
-				<span>Network</span>
-			</a>
-			<a href="#" class="boxes">
-				<span class="home-font"><i class="ri-briefcase-4-line"></i></span>
-				<span>Jobs</span>
-			</a>
-			<a href="#" class="boxes">
-				<span class="home-font"><i class="ri-message-3-line"></i></span>
-				<span>Message</span>
-			</a>
-			<a href="#" class="boxes">
-				<span class="home-font"><i class="ri-notification-3-line"></i></span>
-				<span>Alerts</span>
-			</a>
-			<a href="#" class="boxes desktop-only">
-				<img class="logo" src="https://yt3.ggpht.com/yti/ANjgQV-nwZirt5-Hn5oOMmOU9uOA8t3wg8_bgBEhOC6K7V_Rhw=s88-c-k-c0x00ffffff-no-rj-mo" alt="Profile">
-				<span>Me <i class="ri-arrow-down-s-fill"></i></span>
-			</a>
-			<a href="#" class="boxes desktop-only">
-				<span class="home-font"><i class="ri-apps-2-line"></i></span>
-				<span>For Business</span>
-			</a>
-			<a href="#" class="boxes desktop-only">
-				<span class="home-font"><i class="ri-focus-2-line"></i></span>
-				<span>Advertise</span>
-			</a>
-		</nav>
-	</header>
-
-	<main>
-
-		<!-- Left sidebar -->
-		<aside class="left-sidebar">
-			<div class="profile-card card">
-				<div class="cover-image">
-					<img class="banner_img" alt="" src="https://media.licdn.com/dms/image/v2/D4D16AQHB6BmeTcqEcQ/profile-displaybackgroundimage-shrink_350_1400/B4DZ6NhVT8KQAU-/0/1780490786407?e=1798675200&v=beta&t=-wl7IhSdpLQhbJnG4r38gk8YNt-ReCxpTXNFQVtKofI">
+		<!-- Header -->
+		<header>
+			<div class="header-left">
+				<i class="fa-brands fa-linkedin" aria-label="LinkedIn"></i>
+				<div class="input_box">
+					<i class="ri-search-line"></i>
+					<input type="text" placeholder="Search" aria-label="Search">
 				</div>
-				<div class="profile-top">
-					<img class="profile-image" alt="Abuzar Ansari" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&amp;v=beta&amp;t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g">
-				</div>
-				<div class="bottom_card">
-					<h3>Abuzar Ansari</h3>
-					<p class="headline">Computer Science Student | Aspiring Full-Stack Developer</p>
-					<p class="city_name">Aurangabad, Maharashtra</p>
-					<figure class="college">
-						<img alt="BAMU logo" src="https://media.licdn.com/dms/image/v2/D4D0BAQE2jngnVe0hdA/company-logo_200_200/company-logo_200_200/0/1698940156791?e=1797465600&amp;v=beta&amp;t=CO6Azrj57R3m5fkUJ3xq66SmQv1K-r6yrZCQajXeejU">
-						<figcaption>Dr. Babasaheb Ambedkar Marathwada University (BAMU), Aurangabad</figcaption>
-					</figure>
-				</div>
+				<i class="ri-search-line search-icon"></i>
 			</div>
 
-			<div class="access_tool card">
-				<p>Access conversations with experts speaking about networking</p>
-				<div class="try_sales">
-					<div class="brown_icon"></div>
-					<strong>Try Premium for ₹0</strong>
-				</div>
-			</div>
+			<nav>
+				<a href="index.html" class="boxes home">
+					<span class="home-font"><i class="ri-home-5-fill"></i></span>
+					<span>Home</span>
+				</a>
+				<a href="network.html" class="boxes">
+					<span class="home-font"><i class="ri-group-line"></i></span>
+					<span>Network</span>
+				</a>
+				<a href="#" class="boxes">
+					<span class="home-font"><i class="ri-briefcase-4-line"></i></span>
+					<span>Jobs</span>
+				</a>
+				<a href="#" class="boxes">
+					<span class="home-font"><i class="ri-message-3-line"></i></span>
+					<span>Message</span>
+				</a>
+				<a href="#" class="boxes">
+					<span class="home-font"><i class="ri-notification-3-line"></i></span>
+					<span>Alerts</span>
+				</a>
+				<a href="#" class="boxes desktop-only">
+					<img class="logo" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-scale_400_400/B4DaIc609xIcAg-/0/1795781516146?e=1799884800&v=beta&t=R7WjPUIysULTE0IIiskJriTxrN0nLDZJOpYEfFkOyAk" alt="Profile">
+					<span>Me <i class="ri-arrow-down-s-fill"></i></span>
+				</a>
+				<a href="#" class="boxes desktop-only">
+					<span class="home-font"><i class="ri-apps-2-line"></i></span>
+					<span>For Business</span>
+				</a>
+				<a href="#" class="boxes desktop-only">
+					<span class="home-font"><i class="ri-focus-2-line"></i></span>
+					<span>Advertise</span>
+				</a>
+			</nav>
+		</header>
 
-			<div class="analytics-card card">
-				<div><span>Profile viewers</span><strong>120</strong></div>
-				<div><span>Post impressions</span><strong>250</strong></div>
-			</div>
+		<main>
 
-			<div class="items-card card">
-				<i class="ri-bookmark-fill"></i>
-				<span>My items</span>
-			</div>
-		</aside>
-
-		<!-- Main feed -->
-		<section>
-			<div class="start-post card">
-				<div class="start-row">
-					<img class="avatar" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&amp;v=beta&amp;t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g" alt="You">
-					<a href="#" class="start-btn">Start a post</a>
-				</div>
-				<div class="post-actions">
-					<span class="p-video"><i class="ri-video-fill"></i> Video</span>
-					<span class="p-photo"><i class="ri-image-fill"></i> Photo</span>
-					<span class="p-article"><i class="ri-article-fill"></i> Write article</span>
-				</div>
-			</div>
-
-			<article class="card">
-				<div class="post-head">
-					<div class="avatar">TC</div>
-					<div>
-						<strong>TechCampus India</strong>
-						<small>12,480 followers</small>
-						<small>2h <i class="ri-earth-line"></i></small>
+			<!-- Left sidebar -->
+			<aside class="left-sidebar">
+				<div class="profile-card card">
+					<div class="cover-image">
+						<img class="banner_img" alt="" src="https://media.licdn.com/dms/image/v2/D4D16AQHB6BmeTcqEcQ/profile-displaybackgroundimage-shrink_350_1400/B4DZ6NhVT8KQAU-/0/1780490786407?e=1798675200&v=beta&t=-wl7IhSdpLQhbJnG4r38gk8YNt-ReCxpTXNFQVtKofI">
 					</div>
-				</div>
-				<p class="post-text">
-					Learning HTML and CSS is the first step to becoming a web developer.
-					Build small projects, keep practicing, and share your progress.
-				</p>
-				<div class="post-img">
-					<img width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D5610AQH4AZTF3efosQ/image-shrink_1280/B56aHV9g8VKkAY-/0/1794591035388/AgenticAIWorkshopPosterpng?e=1797249600&v=beta&t=iDR7DzhiVYdYPSxnx63c-Oc91rU_UuA77PA9rpQhrmY">
-				</div>
-				<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 248</span><span>32 comments</span></div>
-				<div class="post-buttons">
-					<span><i class="ri-thumb-up-line"></i> Like</span>
-					<span><i class="ri-chat-1-line"></i> Comment</span>
-					<span><i class="ri-repeat-line"></i> Repost</span>
-					<span><i class="ri-send-plane-line"></i> Send</span>
-				</div>
-			</article>
-
-			<article class="card">
-				<div class="post-head">
-					<div class="avatar" style="background:#c37d16">SK</div>							
-					<div>
-						<strong>Sana Khan</strong>
-						<small>Frontend Developer at Pune Tech</small>
-						<small>1d <i class="ri-earth-line"></i></small>
+					<div class="profile-top">
+						<img class="profile-image" alt="Abuzar Ansari" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-scale_400_400/B4DaIc609xIcAg-/0/1795781516146?e=1799884800&v=beta&t=R7WjPUIysULTE0IIiskJriTxrN0nLDZJOpYEfFkOyAk">
 					</div>
-				</div>
-				<p class="post-text">
-					Happy to share that I completed my first responsive website using only HTML and CSS.
-					Flexbox and Grid make layouts so much easier!
-				</p>
-				<div class="post-img alt">
-					<img width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D5610AQH4AZTF3efosQ/image-shrink_1280/B56aHV9g8VKkAY-/0/1794591035388/AgenticAIWorkshopPosterpng?e=1797249600&v=beta&t=iDR7DzhiVYdYPSxnx63c-Oc91rU_UuA77PA9rpQhrmY">
-				</div>
-				<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
-				<div class="post-buttons">
-					<span><i class="ri-thumb-up-line"></i> Like</span>
-					<span><i class="ri-chat-1-line"></i> Comment</span>
-					<span><i class="ri-repeat-line"></i> Repost</span>
-					<span><i class="ri-send-plane-line"></i> Send</span>
-				</div>
-			</article>
-			<article class="card">
-				<div class="post-head">
-					<div class="avatar" style="background:#c37d16">SK</div>
-					<div>
-						<strong>Sana Khan</strong>
-						<small>Frontend Developer at Pune Tech</small>
-						<small>1d <i class="ri-earth-line"></i></small>
+					<div class="bottom_card">
+						<h3>Abuzar Ansari</h3>
+						<p class="headline">Computer Science Student | Aspiring Full-Stack Developer</p>
+						<p class="city_name">Aurangabad, Maharashtra</p>
+						<figure class="college">
+							<img alt="BAMU logo" src="https://media.licdn.com/dms/image/v2/D4D0BAQE2jngnVe0hdA/company-logo_100_100/company-logo_100_100/0/1698940156791?e=1799884800&v=beta&t=WuuFvUtnO5qWbHui0Dsswe_qUCQNI5p6QrPetpK7NIY">
+							<figcaption>Dr. Babasaheb Ambedkar Marathwada University (BAMU), Aurangabad</figcaption>
+						</figure>
 					</div>
-				</div>
-				<p class="post-text">
-					Happy to share that I completed my first responsive website using only HTML and CSS.
-					Flexbox and Grid make layouts so much easier!
-				</p>
-				<div class="post-img alt"></div>
-				<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
-				<div class="post-buttons">
-					<span><i class="ri-thumb-up-line"></i> Like</span>
-					<span><i class="ri-chat-1-line"></i> Comment</span>
-					<span><i class="ri-repeat-line"></i> Repost</span>
-					<span><i class="ri-send-plane-line"></i> Send</span>
-				</div>
-			</article>
-			<article class="card">
-				<div class="post-head">
-					<div class="avatar" style="background:#c37d16">SK</div>
-					<div>
-						<strong>Sana Khan</strong>
-						<small>Frontend Developer at Pune Tech</small>
-						<small>1d <i class="ri-earth-line"></i></small>
-					</div>
-				</div>
-				<p class="post-text">
-					Happy to share that I completed my first responsive website using only HTML and CSS.
-					Flexbox and Grid make layouts so much easier!
-				</p>
-				<div class="post-img alt"></div>
-				<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
-				<div class="post-buttons">
-					<span><i class="ri-thumb-up-line"></i> Like</span>
-					<span><i class="ri-chat-1-line"></i> Comment</span>
-					<span><i class="ri-repeat-line"></i> Repost</span>
-					<span><i class="ri-send-plane-line"></i> Send</span>
-				</div>
-			</article>
-			<article class="card">
-				<div class="post-head">
-					<div class="avatar" style="background:#c37d16">SK</div>
-					<div>
-						<strong>Sana Khan</strong>
-						<small>Frontend Developer at Pune Tech</small>
-						<small>1d <i class="ri-earth-line"></i></small>
-					</div>
-				</div>
-				<p class="post-text">
-					Happy to share that I completed my first responsive website using only HTML and CSS.
-					Flexbox and Grid make layouts so much easier!
-				</p>
-				<div class="post-img alt"></div>
-				<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
-				<div class="post-buttons">
-					<span><i class="ri-thumb-up-line"></i> Like</span>
-					<span><i class="ri-chat-1-line"></i> Comment</span>
-					<span><i class="ri-repeat-line"></i> Repost</span>
-					<span><i class="ri-send-plane-line"></i> Send</span>
-				</div>
-			</article>
-
-		</section>
-		<aside class="right_bar">	
-			<div class="aside_right">
-				<div class="aside_right_box1">
-					<div class="linkedin_news">
-						<div class="linkedin_news_name">
-							<span>LinkedIn News</span>
-						</div>	
-						<div class="linkedin_news_i">
-							<span><i class="ri-file-info-fill"></i></span>
-						</div>
-					</div>
-					<div class="linkedin_news">
-						<div class="top_stories">
-							<span>Top stories</span>
-						</div>
-					</div>
-					
-					<div class="storie1">
-						<div class="line1">
-							<span>Mall operators get stricter with F&B outlets</span>
-						</div>
-						<div class="line2">
-							<span>6h ago • 1,362 readers</span>
-						</div>
-					</div>							
-					<div class="storie1">
-						<div class="line1">
-							<span>Mall operators get stricter with F&B outlets</span>
-						</div>
-						<div class="line2">
-							<span>6h ago • 1,362 readers</span>
-						</div>
-					</div>							
-					<div class="storie1">
-						<div class="line1">
-							<span>Mall operators get stricter with F&B outlets</span>
-						</div>
-						<div class="line2">
-							<span>6h ago • 1,362 readers</span>
-						</div>
-					</div>							
-					<div class="storie1">
-						<div class="line1">
-							<span>Mall operators get stricter with F&B outlets</span>
-						</div>
-						<div class="line2">
-							<span>6h ago • 1,362 readers</span>
-						</div>
-					</div>							
-					<div class="storie1">
-						<div class="line1">
-							<span>Mall operators get stricter with F&B outlets</span>
-						</div>
-						<div class="line2">
-							<span>6h ago • 1,362 readers</span>
-						</div>
-					</div>							
-					<div class="show_line">
-						<div class="line1">
-							<span >Show more news <i class="ri-arrow-down-wide-line"></i></span>
-						</div>
-					</div>					
 				</div>
 
-				<div class="aside_right_box2">
-					<div class="puzzle_title">
-						Today's puzzles
+				<div class="access_tool card">
+					<p>Access conversations with experts speaking about networking</p>
+					<div class="try_sales">
+						<div class="brown_icon"></div>
+						<strong>Try Premium for ₹0</strong>
 					</div>
-					<div class="puzzle_item">
-						<div class="puzzle_icon zip_icon">
-							<i class="ri-equalizer-2-fill"></i>
+				</div>
+
+				<div class="analytics-card card">
+					<div><span>Profile viewers</span><strong>120</strong></div>
+					<div><span>Post impressions</span><strong>250</strong></div>
+				</div>
+
+				<div class="items-card card">
+					<i class="ri-bookmark-fill"></i>
+					<span>My items</span>
+				</div>
+			</aside>
+
+			<!-- Main feed -->
+			<section>
+				<div class="start-post card">
+					<div class="start-row">
+						<img class="avatar" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&amp;v=beta&amp;t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g" alt="You">
+						<a href="#" class="start-btn">Start a post</a>
+					</div>
+					<div class="post-actions">
+						<span class="p-video"><i class="ri-video-fill"></i> Video</span>
+						<span class="p-photo"><i class="ri-image-fill"></i> Photo</span>
+						<span class="p-article"><i class="ri-article-fill"></i> Write article</span>
+					</div>
+				</div>
+
+				<article class="card">
+					<div class="post-head">
+						<div class="avatar">TC</div>
+						<div>
+							<strong>TechCampus India</strong>
+							<small>12,480 followers</small>
+							<small>2h <i class="ri-earth-line"></i></small>
 						</div>
-						<div class="puzzle_info">
-							<div class="puzzle_name">
-								Zip #519
-							</div>
-							<div class="puzzle_description">
-								2 connections played
+					</div>
+					<p class="post-text">
+						Learning HTML and CSS is the first step to becoming a web developer.
+						Build small projects, keep practicing, and share your progress.
+					</p>
+					<div class="post-img">
+						<img width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D5610AQH4AZTF3efosQ/image-shrink_1280/B56aHV9g8VKkAY-/0/1794591035388/AgenticAIWorkshopPosterpng?e=1797249600&v=beta&t=iDR7DzhiVYdYPSxnx63c-Oc91rU_UuA77PA9rpQhrmY">
+					</div>
+					<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 248</span><span>32 comments</span></div>
+					<div class="post-buttons">
+						<span><i class="ri-thumb-up-line"></i> Like</span>
+						<span><i class="ri-chat-1-line"></i> Comment</span>
+						<span><i class="ri-repeat-line"></i> Repost</span>
+						<span><i class="ri-send-plane-line"></i> Send</span>
+					</div>
+				</article>
+
+				<article class="card">
+					<div class="post-head">
+						<div class="avatar" style="background:#c37d16">SK</div>							
+						<div>
+							<strong>Sana Khan</strong>
+							<small>Frontend Developer at Pune Tech</small>
+							<small>1d <i class="ri-earth-line"></i></small>
+						</div>
+					</div>
+					<p class="post-text">
+						Happy to share that I completed my first responsive website using only HTML and CSS.
+						Flexbox and Grid make layouts so much easier!
+					</p>
+					<div class="post-img alt">
+						<img width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D5610AQH4AZTF3efosQ/image-shrink_1280/B56aHV9g8VKkAY-/0/1794591035388/AgenticAIWorkshopPosterpng?e=1797249600&v=beta&t=iDR7DzhiVYdYPSxnx63c-Oc91rU_UuA77PA9rpQhrmY">
+					</div>
+					<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
+					<div class="post-buttons">
+						<span><i class="ri-thumb-up-line"></i> Like</span>
+						<span><i class="ri-chat-1-line"></i> Comment</span>
+						<span><i class="ri-repeat-line"></i> Repost</span>
+						<span><i class="ri-send-plane-line"></i> Send</span>
+					</div>
+				</article>
+				<article class="card">
+					<div class="post-head">
+						<div class="avatar" style="background:#c37d16">SK</div>
+						<div>
+							<strong>Sana Khan</strong>
+							<small>Frontend Developer at Pune Tech</small>
+							<small>1d <i class="ri-earth-line"></i></small>
+						</div>
+					</div>
+					<p class="post-text">
+						Happy to share that I completed my first responsive website using only HTML and CSS.
+						Flexbox and Grid make layouts so much easier!
+					</p>
+					<div class="post-img alt"></div>
+					<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
+					<div class="post-buttons">
+						<span><i class="ri-thumb-up-line"></i> Like</span>
+						<span><i class="ri-chat-1-line"></i> Comment</span>
+						<span><i class="ri-repeat-line"></i> Repost</span>
+						<span><i class="ri-send-plane-line"></i> Send</span>
+					</div>
+				</article>
+				<article class="card">
+					<div class="post-head">
+						<div class="avatar" style="background:#c37d16">SK</div>
+						<div>
+							<strong>Sana Khan</strong>
+							<small>Frontend Developer at Pune Tech</small>
+							<small>1d <i class="ri-earth-line"></i></small>
+						</div>
+					</div>
+					<p class="post-text">
+						Happy to share that I completed my first responsive website using only HTML and CSS.
+						Flexbox and Grid make layouts so much easier!
+					</p>
+					<div class="post-img alt"></div>
+					<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
+					<div class="post-buttons">
+						<span><i class="ri-thumb-up-line"></i> Like</span>
+						<span><i class="ri-chat-1-line"></i> Comment</span>
+						<span><i class="ri-repeat-line"></i> Repost</span>
+						<span><i class="ri-send-plane-line"></i> Send</span>
+					</div>
+				</article>
+				<article class="card">
+					<div class="post-head">
+						<div class="avatar" style="background:#c37d16">SK</div>
+						<div>
+							<strong>Sana Khan</strong>
+							<small>Frontend Developer at Pune Tech</small>
+							<small>1d <i class="ri-earth-line"></i></small>
+						</div>
+					</div>
+					<p class="post-text">
+						Happy to share that I completed my first responsive website using only HTML and CSS.
+						Flexbox and Grid make layouts so much easier!
+					</p>
+					<div class="post-img alt"></div>
+					<div class="post-stats"><span><i class="ri-thumb-up-fill" style="color:#0a66c2"></i> 96</span><span>11 comments</span></div>
+					<div class="post-buttons">
+						<span><i class="ri-thumb-up-line"></i> Like</span>
+						<span><i class="ri-chat-1-line"></i> Comment</span>
+						<span><i class="ri-repeat-line"></i> Repost</span>
+						<span><i class="ri-send-plane-line"></i> Send</span>
+					</div>
+				</article>
+
+			</section>
+			<aside class="right_bar">	
+				<div class="aside_right">
+					<div class="aside_right_box1">
+						<div class="linkedin_news">
+							<div class="linkedin_news_name">
+								<span>LinkedIn News</span>
+							</div>	
+							<div class="linkedin_news_i">
+								<span><i class="ri-file-info-fill"></i></span>
 							</div>
 						</div>
-						<div class="puzzle_arrow">
-							<i class="ri-arrow-right-s-line"></i>
+						<div class="linkedin_news">
+							<div class="top_stories">
+								<span>Top stories</span>
+							</div>
 						</div>
+						
+						<div class="storie1">
+							<div class="line1">
+								<span>Mall operators get stricter with F&B outlets</span>
+							</div>
+							<div class="line2">
+								<span>6h ago • 1,362 readers</span>
+							</div>
+						</div>							
+						<div class="storie1">
+							<div class="line1">
+								<span>Mall operators get stricter with F&B outlets</span>
+							</div>
+							<div class="line2">
+								<span>6h ago • 1,362 readers</span>
+							</div>
+						</div>							
+						<div class="storie1">
+							<div class="line1">
+								<span>Mall operators get stricter with F&B outlets</span>
+							</div>
+							<div class="line2">
+								<span>6h ago • 1,362 readers</span>
+							</div>
+						</div>							
+						<div class="storie1">
+							<div class="line1">
+								<span>Mall operators get stricter with F&B outlets</span>
+							</div>
+							<div class="line2">
+								<span>6h ago • 1,362 readers</span>
+							</div>
+						</div>							
+						<div class="storie1">
+							<div class="line1">
+								<span>Mall operators get stricter with F&B outlets</span>
+							</div>
+							<div class="line2">
+								<span>6h ago • 1,362 readers</span>
+							</div>
+						</div>							
+						<div class="show_line">
+							<div class="line1">
+								<span >Show more news <i class="ri-arrow-down-wide-line"></i></span>
+							</div>
+						</div>					
+					</div>
 
-					</div>
-					<div class="puzzle_item">
-						<div class="puzzle_icon wend_icon">							
+					<div class="aside_right_box2">
+						<div class="puzzle_title">
+							Today's puzzles
 						</div>
-						<div class="puzzle_info">
-							<div class="puzzle_name">
-								Wend #71
+						<div class="puzzle_item">
+							<div class="puzzle_icon zip_icon">
+								<i class="ri-equalizer-2-fill"></i>
 							</div>
-							<div class="puzzle_description">
-								Weave through words
+							<div class="puzzle_info">
+								<div class="puzzle_name">
+									Zip #519
+								</div>
+								<div class="puzzle_description">
+									2 connections played
+								</div>
 							</div>
-						</div>
-						<div class="puzzle_arrow">
-							<i class="ri-arrow-right-s-line"></i>
-						</div>
-					</div>
-					<div class="puzzle_item">
-						<div class="puzzle_icon patch_icon">
-							<i class="ri-puzzle-2-fill"></i>
-						</div>
-						<div class="puzzle_info">
-							<div class="puzzle_name">
-								Patches #154
+							<div class="puzzle_arrow">
+								<i class="ri-arrow-right-s-line"></i>
 							</div>
-							<div class="puzzle_description">
-								Piece it together
-							</div>
-						</div>
-						<div class="puzzle_arrow">
-							<i class="ri-arrow-right-s-line"></i>
-						</div>
-					</div>
-					<div class="puzzle_item">
-						<div class="puzzle_icon sudoku_icon">
-							<i class="ri-grid-fill"></i>
-						</div>
-						<div class="puzzle_info">
-							<div class="puzzle_name">
-								Mini Sudoku #372
-							</div>
-							<div class="puzzle_description">
-								The classic game, made mini
-							</div>
-						</div>
-						<div class="puzzle_arrow">
-							<i class="ri-arrow-right-s-line"></i>
-						</div>
-					</div>
-					<div class="puzzle_show_more">
-						Show more
-						<i class="ri-arrow-down-s-line"></i>
-					</div>
-				</div>
-			</div>				
-			<div class="aside_right_box3">
-				<div class="premium_ad">
-					<div class="ad_title">
-						<span>Ad</span>
-						<i class="ri-more-fill"></i>
-					</div>
-					<div class="premium_text">
-						Abuzar, unlock your full potential with LinkedIn
-						Premium
-					</div>
-					<div class="premium_profile">
-						<img src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g">
 
-						<div class="premium_logo">
-							<span></span>
-							Premium</span>
+						</div>
+						<div class="puzzle_item">
+							<div class="puzzle_icon wend_icon">							
+							</div>
+							<div class="puzzle_info">
+								<div class="puzzle_name">
+									Wend #71
+								</div>
+								<div class="puzzle_description">
+									Weave through words
+								</div>
+							</div>
+							<div class="puzzle_arrow">
+								<i class="ri-arrow-right-s-line"></i>
+							</div>
+						</div>
+						<div class="puzzle_item">
+							<div class="puzzle_icon patch_icon">
+								<i class="ri-puzzle-2-fill"></i>
+							</div>
+							<div class="puzzle_info">
+								<div class="puzzle_name">
+									Patches #154
+								</div>
+								<div class="puzzle_description">
+									Piece it together
+								</div>
+							</div>
+							<div class="puzzle_arrow">
+								<i class="ri-arrow-right-s-line"></i>
+							</div>
+						</div>
+						<div class="puzzle_item">
+							<div class="puzzle_icon sudoku_icon">
+								<i class="ri-grid-fill"></i>
+							</div>
+							<div class="puzzle_info">
+								<div class="puzzle_name">
+									Mini Sudoku #372
+								</div>
+								<div class="puzzle_description">
+									The classic game, made mini
+								</div>
+							</div>
+							<div class="puzzle_arrow">
+								<i class="ri-arrow-right-s-line"></i>
+							</div>
+						</div>
+						<div class="puzzle_show_more">
+							Show more
+							<i class="ri-arrow-down-s-line"></i>
 						</div>
 					</div>
-					<div class="premium_message">
-						See the full list of Who's Viewed Your<br>
-						Profile
+				</div>				
+				<div class="aside_right_box3">
+					<div class="premium_ad">
+						<div class="ad_title">
+							<span>Ad</span>
+							<i class="ri-more-fill"></i>
+						</div>
+						<div class="premium_text">
+							Abuzar, unlock your full potential with LinkedIn
+							Premium
+						</div>
+						<div class="premium_profile">
+							<img src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g">
+
+							<div class="premium_logo">
+								<span></span>
+								Premium
+							</div>
+						</div>
+						<div class="premium_message">
+							See the full list of Who's Viewed Your<br>
+							Profile
+						</div>
+						<button class="try_free">
+							Try for free
+						</button>
 					</div>
-					<button class="try_free">
-						Try for free
-					</button>
+					<div class="footer_links">
+						<a href="#">About</a>
+						<a href="#">Accessibility</a>
+						<a href="#">Help Center</a>
+						<a href="#">Privacy &amp; Terms <i class="ri-arrow-down-s-fill"></i></a>
+						<a href="#">Ad Choices</a>
+						<a href="#">Advertising</a>
+						<a href="#">
+							Business Services
+							<i class="ri-arrow-down-s-fill"></i>
+						</a>
+						<a href="#">Get the LinkedIn app</a>
+						<a href="#">More</a>
+						
+						<div class="copyright">
+							<span class="linkedin_text">Linked<span>in</span></span>
+							<span class="linkedin_corporation">LinkedIn Corporation © 2026</span>
+						</div>
+					</div>									
 				</div>
-				<div class="footer_links">
-					<a href="#">About</a>
-					<a href="#">Accessibility</a>
-					<a href="#">Help Center</a>
-					<a href="#">Privacy &amp; Terms <i class="ri-arrow-down-s-fill"></i></a>
-					<a href="#">Ad Choices</a>
-					<a href="#">Advertising</a>
-					<a href="#">
-						Business Services
-						<i class="ri-arrow-down-s-fill"></i>
-					</a>
-					<a href="#">Get the LinkedIn app</a>
-					<a href="#">More</a>
-					
-					<div class="copyright">
-						<span class="linkedin_text">Linked<span>in</span></span>
-						<span class="linkedin_corporation">LinkedIn Corporation © 2026</span>
-					</div>
-				</div>									
-			</div>
-		</aside>
-	</main>
+			</aside>
+		</main>
 	</body>
 </html>
