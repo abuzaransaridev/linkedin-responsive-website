@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Notifications | LinkedIn</title>
+		
+        <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRti_hHULf5IumOwOvXB4elZqf5VPTDPqK4NKnzVWJZcw&s=10">				
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                background: #f4f2ee;
+                color: #191919;
+            }
+            a { 
+				text-decoration: none; 
+				color: inherit; 
+			}
+            img {
+				max-width: 100%; display: block; 
+			}
+            figure {
+				margin: 0; 
+			}
+            .card_border {
+                background: #fff;
+                border: 1px solid #e0dfdc;
+                border-radius: 10px;
+            }
+            header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                border-bottom: 1px solid #e0dfdc;
+                padding:0rem 4.8rem;
+                background:#fff;
+                position:sticky;
+                top:0;
+                z-index:100;
+            }
+            .header_left {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                flex: 1;
+                max-width: 320px;
+                background:#fff;
+            }
+            .fa-linkedin {
+				color: #0a66c2;
+				font-size: 2.5rem; 
+			}
+
+            .input_box {
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                width: 100%;
+                padding-left: 0.5rem;
+                border: 1px solid gray;
+                border-radius: 20px;
+            }
+
+            .input_box input {
+                width: 100%;
+                padding: 0.6rem 0.2rem;
+                border: none;
+                outline: none;
+                border-radius: 20px;
+                background: transparent;
+            }
+            .input_box:hover {
+				background: rgba(147, 168, 168, 0.2);
+			}
+            nav {
+                display: flex;
+                flex-shrink: 0;
+            }
+            .active {
+                color: #000;
+                border-bottom: 2px solid #000;
+            }
+            .home_font {
+				font-size: 1.5rem;
+				line-height:1;
+				position: relative;
+			}
+            .badge {
+                position: absolute;
+                top: -0.35rem;
+                right: -0.7rem;
+                background: #cc1016;
+                color: #fff;
+                border-radius: 999px;
+                font-size: 0.6875rem;
+                font-weight: 600;
+                line-height: 1;
+                padding: 0.2rem 0.35rem;
+            }
+            .boxes {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 0.4rem 0.85rem;
+                font-size: 0.8rem;
+                color: #555;
+            }
+            .boxes:hover { 
+				color: #000; 
+			}
+            .logo {
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                object-fit: cover;
+                background: #b8c4d0;
+            }
+            main {
+                display: grid;
+                grid-template-columns: 217px minmax(0, 1fr) 300px;
+                gap: 1.5rem;
+                max-width: 1128px;
+                margin: 0 auto;
+                padding:1.3rem 0rem;
+            }
+            aside, section { 
+				display: flex;
+				flex-direction: column;
+				gap: 10px; 
+			}
+            .cover_image {
+                height: auto;
+            }
+            .banner_img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-top-left-radius:10px;
+                border-top-right-radius:10px;
+            }
+            .profile_top {
+                padding: 0 1rem;
+                margin-top: -2.2rem;
+            }
+            .profile_image {
+                width: 4.5rem;
+                height: 4.5rem;
+                border-radius: 50%;
+                border: 2px solid #fff;
+                object-fit: cover;
+                background: #b8c4d0;
+            }
+            .bottom_card {
+                padding: 0.6rem 1rem 1rem;
+            }
+            .bottom_card h3 {
+                font-size: 1rem;
+                margin-bottom: 0.3rem;
+            }
+            .headline {
+                font-size: 0.8rem;
+                color: #545454;
+                line-height: 1.1rem;
+            }
+            .city_name {
+                font-size: 0.75rem;
+                color: #888;
+                line-height: 1.1rem;
+                margin: 0.3rem 0 0.7rem;
+            }
+            .college {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                font-size: 12px;
+                font-weight: bold;
+                color: #555;
+            }
+            .college img {
+                width: 25px;
+                height: 25px;
+                flex-shrink: 0;
+                background: #ddd;
+            }
+            .items_card { 
+				display: flex;
+				align-items: center;
+				justify-content:space-between;
+				gap: 10px; 
+				padding: 15px;
+				font-size: 20px;
+				color: #555; 
+			}
+			.items_card span{
+				font-size:14px;
+				font-weight: bold;
+			}
+            .avatar {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-weight: bold;
+                background: #0a66c2;
+                object-fit: cover;
+            }
+            .start_post {
+				padding: 12px 16px;
+			}
+            .start_row {
+				display:flex;			
+				align-items: center; 
+				gap: 10px;				
+			}
+			.start_row a{
+				padding:5px 12px;
+				border-radius:15px;
+				border:1px solid #888;
+			}
+			.start_row a:hover{
+				box-shadow: inset 0 0 0 1.1px #000;
+			}
+			.all{
+				background:#01754F;
+				color:white;
+			}
+            .job_card_box {
+				display: grid;
+				grid-template-columns:1fr;
+				gap: 10px; 			
+			}
+            .job_card_box strong { 
+				font-size: 0.9rem;
+				display: block; 
+			}
+            .job_card_box small {
+				color: #666;
+				font-size: 0.75rem;
+				display: block;
+				line-height: 1.2rem; 
+			}
+			.job_card{
+				display:flex;
+				align-items:start;
+				flex-start;
+				padding:10px;
+				gap:10px;			
+				border-bottom:1px solid #F1F1F1;
+			}
+			.avtar_box{
+				display:grid;
+				place-items:center;
+			}
+			.job_discp{
+				display:flex;
+				flex-direction:column;				
+				width:100%;				
+			}
+			.job_title{
+				display:flex;
+				align-items:center;
+				justify-content:space-between;							
+			}
+			.job_title div{
+				display:flex;
+				align-items:center;				
+			}
+			.view_jobs{
+				display:flex;
+				justify-content:space-between;
+				padding-top:0.5rem;				
+			}
+			.view_jobs a{
+				color:#0A66C2;
+				border:1px solid #0A66C2;
+			}
+			.view_jobs a:hover{
+				box-shadow: inset 0 0 0 1.1px #0A66C2;
+			}
+            footer { text-align: center; font-size: 0.7rem; color: #666; padding: 0.5rem; }
+            .aside_right
+            {
+                display:flex;
+                flex-direction:column;
+                gap:10px;
+            }
+            .aside_right_box1,.aside_right_box2
+            {
+                display:flex;
+                flex-direction:column;
+                padding:15px;
+                background-color:white;
+            }
+            .linkedin_news
+            {
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                width:100%;
+                margin-bottom:10px;
+            }
+            .linkedin_news_name
+            {
+                font-size:20px;
+                font-weight:550;
+                color:#444;
+            }
+            .top_stories
+            {
+                font-size:16.5px;
+                color:#444;
+                font-weight:555;
+            }
+            .storie1,.show_line
+            {
+                display:flex;
+                align-items:center;
+                flex-direction:column;
+                justify-content: flex-start
+                width:100%;
+                margin-bottom:20px;
+            }
+            .line1,.line2
+            {
+                width:100%;
+                display:flex;
+                align-items:center;
+            }
+            .line1 span
+            {
+                font-size:14px;
+                font-weight:bold;
+                color:#444;
+            }
+            .line2 span
+            {
+                font-size:12px;
+                color:#444;
+            }
+            .show_line
+            {
+                margin-bottom:0px;
+            }
+            .puzzle_box
+            {
+                width:30px;
+                height:30px;
+                background-color:red;
+                border:1px solid black;
+            }
+            .aside_right_box3
+            {
+                position: sticky;
+                top: 70px;
+            }
+            .aside_right_box2
+            {
+                background-color:white;
+                border-radius:10px;
+            }
+            .puzzle_title
+            {
+                font-size:20px;
+                font-weight:550;
+                color:#1F1F1F;
+            }
+            .puzzle_item
+            {
+                height:58px;
+                display:flex;
+                align-items:center;
+                padding:0px 10px;
+                cursor:pointer;
+            }
+            .puzzle_item:hover
+            {
+                background-color:#eeeeee;
+            }
+            .puzzle_icon
+            {
+                width:25px;
+                height:25px;
+                border-radius:7px;
+                margin-right:10px;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                font-size:25px;
+                background:blue;
+            }
+            .zip_icon
+            {
+                background-color:#ff6b2c;
+                border:2px solid #333;
+            }
+            .wend_icon
+            {
+                background-color:#f4d44d;
+                border:2px solid #333;
+            }
+            .patch_icon
+            {
+                background-color:#e5f0ff;
+                border:2px solid #333;
+            }
+            .sudoku_icon
+            {
+                background-color:#d8f5e5;
+                border:2px solid #333;
+            }
+            .puzzle_info{
+                flex:1;
+            }
+            .puzzle_name{
+                font-size:14px;
+                color:#333;
+                margin-bottom:2px;
+            }
+
+            .puzzle_description
+            {
+                font-size:14px;
+                color:#777;
+            }
+            .puzzle_arrow{
+                font-size:25px;
+                color:#222;
+            }
+            .puzzle_show_more
+            {
+                padding-top:10px;
+                font-size:15px;
+                font-weight:550;
+                color:#383737;
+                cursor:pointer;
+            }
+            .puzzle_show_more i
+            {
+                font-size:22px;
+                margin-left:5px;
+            }
+            .premium_ad
+            {
+                background-color:white;
+                border:1px solid #C8C8C8;
+                box-sizing:border-box;
+                padding:10px 15px 20px;
+                text-align:center;
+                position:relative;
+                margin-bottom:18px;
+            }
+            .ad_title
+            {
+                display:flex;
+                justify-content:flex-end;
+                align-items:center;
+                gap:8px;
+                font-size:14px;
+                color:#444;
+            }
+            .ad_title i
+            {
+                font-size:20px;
+            }
+            .premium_text{
+                font-size:14px;
+                line-height:23px;
+                color:#777;
+                margin-top:-2px;
+            }
+            .premium_text2
+            {
+                font-size:14px;
+                color:black;
+            }
+            .premium_profile{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                gap:25px;
+                margin-top:10px;
+            }
+            .premium_profile img
+            {
+                width:75px;
+                height:75px;
+                border-radius:50%;
+                object-fit:cover;
+            }
+            .premium_logo
+            {
+                font-size:14px;
+                font-weight:550;
+                display:flex;
+                align-items:center;
+                gap:6px;
+            }
+            .premium_logo span
+            {
+                width:15px;
+                height:15px;
+                background-color:#E7A91B;
+                display:inline-block;
+                transform:rotate(45deg);
+            }
+            .premium_message{
+                font-size:14px;
+                line-height:29px;
+                color:#555;
+                margin-top:20px;
+            }
+            .try_free
+            {
+                margin-top:16px;
+                padding:5px 14px;
+                border:1.5px solid #0A66C2;
+                border-radius:25px;
+                background-color:white;
+                color:#0A66C2;
+                font-size:14px;
+                cursor:pointer;
+            }
+            .try_free:hover
+            {
+                background-color:#E8F3FF;
+            }
+            .right_footer{
+                text-align:center;
+                color:#666;
+                font-size:12px;
+            }
+            .footer_links{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                flex-wrap:wrap;
+                gap:16px;
+                line-height:20px;
+                background-color:#F4F2EE;
+            }
+            .footer_links a
+            {
+                text-decoration:none;
+                color:#666;
+                font-size:12px;
+            }
+            .footer_links a:hover{
+                text-decoration:underline;
+                color:#0A66C2;
+            }
+            .footer_links i{
+                font-size:12px;
+                margin-left:3px;
+            }
+            .copyright{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                gap:12px;
+                margin-top:28px;
+                color:#222;
+            }
+            .linkedin_text{
+                color:#0A66C2;
+                font-size:16px;
+                font-weight:bold;
+            }
+            .linkedin_text span{
+                background-color:#0A66C2;
+                color:white;
+                padding:0 2px;
+            }
+            .linkedin_corporation
+            {
+                font-size:14px;
+            }
+            .search_icon{
+                display:none;
+            }
+            @media (max-width: 1024px) {
+                header {
+                    padding: 0 1rem;
+                }
+                .boxes {
+                    display:flex;
+                    align-items:center;
+                    padding: 0.7rem 1.4rem;
+                }
+                main {
+                    grid-template-columns: 225px minmax(0, 1fr);
+                    padding:1.3rem;
+                }
+                .search_icon {
+                    display: none;
+                }
+                .boxes span:not(.home_font) {
+                    display:none;
+                }
+                .right_bar {
+                    grid-column: 2;
+                    width: 100%;
+                }
+            }
+            @media (max-width:960px){
+                .input_box{
+                    display:none;
+                }
+                .header_left {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                }
+
+                .search_icon {
+                    display: block;
+                    font-size: 23px;
+                }
+                .premium_ad{
+                    max-width:70%;
+                }
+                .aside_right_box3{
+                    display:flex;
+                    align-items:center;
+                    flex-direction:column;
+
+                }
+                .right_bar {
+                    grid-column: 2;
+                }
+            }
+            @media (max-width: 767px)
+            {
+                body {
+                    padding-bottom: 3rem;
+                }
+                header{
+                    padding: 0.5rem 0.8rem;
+                    width:100%;
+                }
+                .header_left
+                {
+                    max-width: none;
+                }
+                nav{
+                    position: fixed;	
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    justify-content: space-around;
+                    background: #fff;
+                    border-top: 1px solid #e0dfdc;
+                }
+                .boxes { flex: 1; padding: 0.4rem 0; font-size: 0.65rem; }
+                .home_font { font-size: 1.35rem; }
+
+                .desktop_only { display: none; }
+
+                main {
+                    grid-template-columns: 1fr;
+                    padding: 0.6rem 0.5rem;
+                    gap: 0.6rem;
+                    width:100%;
+
+                }
+                .right_bar {
+                    grid-column: 1;
+                }
+                .post_img {
+                    height: 180px;
+					
+                }
+				
+				
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <header>
+            <div class="header_left">
+                <i class="fa-brands fa-linkedin"></i>
+                <div class="input_box">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+                <i class="ri-search-line search_icon"></i>
+            </div>
+
+            <nav>
+                <a href="index.html" class="boxes">
+                    <span class="home_font"><i class="ri-home-5-fill"></i></span>
+                    <span>Home</span>
+                </a>
+                <a href="network.html" class="boxes">
+                    <span class="home_font"><i class="ri-group-line"></i><span class="badge">28</span></span>
+                    <span>Network</span>
+                </a>
+                <a href="job.html" class="boxes">
+                    <span class="home_font"><i class="ri-briefcase-4-line"></i></span>
+                    <span>Jobs</span>
+                </a>
+                <a href="message.html" class="boxes">
+                    <span class="home_font"><i class="ri-message-3-fill"></i><span class="badge">13</span></span>
+                    <span>Message</span>
+                </a>
+                <a href="notification.html" class="boxes active">
+                    <span class="home_font"><i class="ri-notification-3-line"></i><span class="badge">19</span></span>
+                    <span>Alerts</span>
+                </a>
+                <a href="#" class="boxes desktop_only">
+                    <img class="logo" src="https://yt3.ggpht.com/yti/ANjgQV-nwZirt5-Hn5oOMmOU9uOA8t3wg8_bgBEhOC6K7V_Rhw=s88-c-k-c0x00ffffff-no-rj-mo" alt="Profile">
+                    <span>Me <i class="ri-arrow-down-s-fill"></i></span>
+                </a>
+                <a href="#" class="boxes desktop_only">
+                    <span class="home_font"><i class="ri-apps-2-line"></i></span>
+                    <span>For Business</span>
+                </a>
+                <a href="#" class="boxes desktop_only">
+                    <span class="home_font"><i class="ri-focus-2-line"></i></span>
+                    <span>Advertise</span>
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <aside class="left_sidebar">
+                <div class="profile_card card_border">
+                    <div class="cover_image">
+                        <img class="banner_img" alt="" src="https://media.licdn.com/dms/image/v2/D4D16AQHB6BmeTcqEcQ/profile-displaybackgroundimage-shrink_350_1400/B4DZ6NhVT8KQAU-/0/1780490786407?e=1798675200&v=beta&t=-wl7IhSdpLQhbJnG4r38gk8YNt-ReCxpTXNFQVtKofI">
+                    </div>
+                    <div class="profile_top">
+                        <img class="profile_image" alt="Abuzar Ansari" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-scale_400_400/B4DaIc609xIcAg-/0/1795781516146?e=1799884800&v=beta&t=R7WjPUIysULTE0IIiskJriTxrN0nLDZJOpYEfFkOyAk">
+                    </div>
+                    <div class="bottom_card">
+                        <h3>Abuzar Ansari</h3>
+                        <p class="headline">Computer Science Student | Aspiring Full-Stack Developer</p>
+                        <p class="city_name">Aurangabad, Maharashtra</p>
+                        <figure class="college">
+                            <img alt="BAMU logo" src="https://media.licdn.com/dms/image/v2/D4D0BAQE2jngnVe0hdA/company-logo_100_100/company-logo_100_100/0/1698940156791?e=1799884800&v=beta&t=WuuFvUtnO5qWbHui0Dsswe_qUCQNI5p6QrPetpK7NIY">
+                            <figcaption>Dr. Babasaheb Ambedkar Marathwada University (BAMU), Aurangabad</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <div class="items_card card_border">                    
+                    <span>Manage notifications</span>
+					<i class="ri-arrow-right-s-line"></i>
+                </div>
+            </aside>
+
+            <section>
+                <div class="start_post card_border">
+                    <div class="start_row">                       
+                        <a href="#" class="all">All</a>
+                        <a href="#">Jobs</a>
+                        <a href="#">My posts</a>
+                        <a href="#">Mentions</a>
+                    </div>
+                </div>
+
+                <div class="card_border">
+                    <section class="job_card_box">
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+						<article class="job_card">
+							<div class="avtar_box">
+								<div class="avatar">
+									<img alt="profile_photo" width="100%" height="100%" src="https://media.licdn.com/dms/image/v2/D560BAQGGaK5_Z3GA4Q/company-logo_100_100/B56aKPS59vJ0AI-/0/1797700427876?e=1800489600&v=beta&t=Czbylkn6Zyna3ZOhDMXf3LR0b38ywSBAEOBu6KJdp4U">
+								</div>							
+							</div>
+							<div class="job_discp">
+								<div class="job_title">
+									<div ><strong>Python Developer</strong>: new opportunities in<strong> Mumbai</strong></div>
+									<small>33m</small>
+								</div>
+								<div class="start_row view_jobs">
+									<a href="#">View jobs</a>
+									<i class="ri-more-fill"></i>
+								</div>
+							</div>
+						</article>
+                    </section>
+                </div>
+
+            </section>
+            <aside class="right_bar">
+                <div class="aside_right">
+                    <div class="aside_right_box1">
+                        <div class="linkedin_news">
+                            <div class="linkedin_news_name">
+                                <span>LinkedIn News</span>
+                            </div>
+                            <div class="linkedin_news_i">
+                                <span><i class="ri-file-info-fill"></i></span>
+                            </div>
+                        </div>
+                        <div class="linkedin_news">
+                            <div class="top_stories">
+                                <span>Top stories</span>
+                            </div>
+                        </div>
+
+                        <div class="storie1">
+                            <div class="line1">
+                                <span>Mall operators get stricter with F&B outlets</span>
+                            </div>
+                            <div class="line2">
+                                <span>6h ago • 1,362 readers</span>
+                            </div>
+                        </div>
+                        <div class="storie1">
+                            <div class="line1">
+                                <span>Mall operators get stricter with F&B outlets</span>
+                            </div>
+                            <div class="line2">
+                                <span>6h ago • 1,362 readers</span>
+                            </div>
+                        </div>
+                        <div class="storie1">
+                            <div class="line1">
+                                <span>Mall operators get stricter with F&B outlets</span>
+                            </div>
+                            <div class="line2">
+                                <span>6h ago • 1,362 readers</span>
+                            </div>
+                        </div>
+                        <div class="storie1">
+                            <div class="line1">
+                                <span>Mall operators get stricter with F&B outlets</span>
+                            </div>
+                            <div class="line2">
+                                <span>6h ago • 1,362 readers</span>
+                            </div>
+                        </div>
+                        <div class="storie1">
+                            <div class="line1">
+                                <span>Mall operators get stricter with F&B outlets</span>
+                            </div>
+                            <div class="line2">
+                                <span>6h ago • 1,362 readers</span>
+                            </div>
+                        </div>
+                        <div class="show_line">
+                            <div class="line1">
+                                <span >Show more news <i class="ri-arrow-down-wide-line"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="aside_right_box2">
+                        <div class="puzzle_title">
+                            Today's puzzles
+                        </div>
+                        <div class="puzzle_item">
+                            <div class="puzzle_icon zip_icon">
+                                <i class="ri-equalizer-2-fill"></i>
+                            </div>
+                            <div class="puzzle_info">
+                                <div class="puzzle_name">
+                                    Zip #519
+                                </div>
+                                <div class="puzzle_description">
+                                    2 connections played
+                                </div>
+                            </div>
+                            <div class="puzzle_arrow">
+                                <i class="ri-arrow-right-s-line"></i>
+                            </div>
+
+                        </div>
+                        <div class="puzzle_item">
+                            <div class="puzzle_icon wend_icon">
+                            </div>
+                            <div class="puzzle_info">
+                                <div class="puzzle_name">
+                                    Wend #71
+                                </div>
+                                <div class="puzzle_description">
+                                    Weave through words
+                                </div>
+                            </div>
+                            <div class="puzzle_arrow">
+                                <i class="ri-arrow-right-s-line"></i>
+                            </div>
+                        </div>
+                        <div class="puzzle_item">
+                            <div class="puzzle_icon patch_icon">
+                                <i class="ri-puzzle-2-fill"></i>
+                            </div>
+                            <div class="puzzle_info">
+                                <div class="puzzle_name">
+                                    Patches #154
+                                </div>
+                                <div class="puzzle_description">
+                                    Piece it together
+                                </div>
+                            </div>
+                            <div class="puzzle_arrow">
+                                <i class="ri-arrow-right-s-line"></i>
+                            </div>
+                        </div>
+                        <div class="puzzle_item">
+                            <div class="puzzle_icon sudoku_icon">
+                                <i class="ri-grid-fill"></i>
+                            </div>
+                            <div class="puzzle_info">
+                                <div class="puzzle_name">
+                                    Mini Sudoku #372
+                                </div>
+                                <div class="puzzle_description">
+                                    The classic game, made mini
+                                </div>
+                            </div>
+                            <div class="puzzle_arrow">
+                                <i class="ri-arrow-right-s-line"></i>
+                            </div>
+                        </div>
+                        <div class="puzzle_show_more">
+                            Show more
+                            <i class="ri-arrow-down-s-line"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="aside_right_box3">
+                    <div class="premium_ad">
+                        <div class="ad_title">
+                            <span>Ad</span>
+                            <i class="ri-more-fill"></i>
+                        </div>
+                        <div class="premium_text">
+                            Abuzar, unlock your full potential with LinkedIn
+                            Premium
+                        </div>
+                        <div class="premium_profile">
+                            <img src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-crop_800_800/B4DaIc609xIcAI-/0/1795781516146?e=1797465600&v=beta&t=9BhdmuCwUPDrZ-l4deD6xTSRhCosx-KJoejD8Rk7c5g">
+
+                            <div class="premium_logo">
+                                <span></span>
+                                Premium
+                            </div>
+                        </div>
+                        <div class="premium_message">
+                            See the full list of Who's Viewed Your<br>
+                            Profile
+                        </div>
+                        <button class="try_free">
+                            Try for free
+                        </button>
+                    </div>
+                    <div class="footer_links">
+                        <a href="#">About</a>
+                        <a href="#">Accessibility</a>
+                        <a href="#">Help Center</a>
+                        <a href="#">Privacy &amp; Terms <i class="ri-arrow-down-s-fill"></i></a>
+                        <a href="#">Ad Choices</a>
+                        <a href="#">Advertising</a>
+                        <a href="#">
+                            Business Services
+                            <i class="ri-arrow-down-s-fill"></i>
+                        </a>
+                        <a href="#">Get the LinkedIn app</a>
+                        <a href="#">More</a>
+
+                        <div class="copyright">
+                            <span class="linkedin_text">Linked<span>in</span></span>
+                            <span class="linkedin_corporation">LinkedIn Corporation © 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </body>
+</html>

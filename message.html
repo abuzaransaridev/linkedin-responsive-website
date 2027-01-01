@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">	
+	<title>Messaging | LinkedIn</title>
+	
+	<link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRti_hHULf5IumOwOvXB4elZqf5VPTDPqK4NKnzVWJZcw&s=10">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+	<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		body {
+			font-family: Inter, Arial, sans-serif;
+			background: #f4f2ee;
+			color: #191919;
+			font-size: 0.875rem;
+		}
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+		img {
+			max-width: 100%;
+			display: block;
+		}
+		button {
+			font-family: inherit;
+			cursor: pointer;
+		}
+		.card {
+			background: #fff;
+			border: 1px solid #e0dfdc;
+			border-radius: 10px;
+			overflow: hidden;
+		}
+		.navbar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			padding: 0 4.8rem;
+			background: #fff;
+			border-bottom: 1px solid #e0dfdc;
+			position: sticky;
+			top: 0;
+			z-index: 100;
+		}
+		.top_left {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			flex: 1;
+			max-width: 320px;
+		}
+		.linkedin_icon {
+			color: #0a66c2;
+			font-size: 2.5rem;
+		}
+		.input_box {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+			width: 100%;
+			padding-left: 0.5rem;
+			border: 1px solid #808080;
+			border-radius: 20px;
+		}
+		.input_box input {
+			width: 100%;
+			padding: 0.6rem 0.2rem;
+			border: none;
+			outline: none;
+			border-radius: 20px;
+			background: transparent;
+		}
+		.input_box:hover {
+			background: #e9eeee;
+		}
+		.top_icon {
+			display: none;
+		}
+		nav {
+			display: flex;
+			flex-shrink: 0;
+		}
+		.nav_link {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 0.4rem 0.85rem;
+			font-size: 0.8rem;
+			color: #555;
+			border-bottom: 2px solid transparent;
+		}
+		.nav_link:hover {
+			color: #000;
+		}
+		.nav_link.active {
+			color: #000;
+			border-bottom-color: #000;
+		}
+		.nav_icon {
+			font-size: 1.5rem;
+			line-height: 1;
+			position: relative;
+		}
+		.badge {
+			position: absolute;
+			top: -0.35rem;
+			right: -0.7rem;
+			background: #cc1016;
+			color: #fff;
+			border-radius: 999px;
+			font-size: 0.6875rem;
+			font-weight: 600;
+			line-height: 1;
+			padding: 0.2rem 0.35rem;
+		}
+		.profile_icon {
+			width: 26px;
+			height: 26px;
+			border-radius: 50%;
+			object-fit: cover;
+			background: #b8c4d0;
+		}
+		main {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 20rem;
+			gap: 1.5rem;
+			max-width: 1128px;
+			margin: 0 auto;
+			padding: 1.3rem 0;
+			align-items: start;
+		}
+		.message_box {
+			display: flex;
+			flex-direction: column;
+			height: calc(100vh - 6.5rem);
+		}
+		.top_bar {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+			padding: 0.6rem 1rem;
+		}
+		.top_bar h1 {
+			font-size: 1.125rem;
+			font-weight: 600;
+		}
+		.message_search {
+			flex: 1;
+			max-width: 20rem;
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0 0.75rem;
+			height: 2.5rem;
+			background: #edf3f8;
+			border-radius: 4px;
+			color: #444;
+		}
+		.message_search input {
+			width: 100%;
+			border: 0;
+			outline: 0;
+			background: transparent;
+			font: inherit;
+			font-size: 0.9375rem;
+		}
+		.top_actions {
+			margin-left: auto;
+			display: flex;
+			gap: 0.25rem;
+		}
+		.icon_btn {
+			width: 2.25rem;
+			height: 2.25rem;
+			border: 0;
+			border-radius: 50%;
+			background: transparent;
+			color: #444;
+			font-size: 1.45rem;
+			display:grid;
+			place-items: center;
+		}
+		.icon_btn:hover {
+			background: #eee;
+		}
+		.filters {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.6rem 1rem;
+			border-top: 1px solid #e0dfdc;
+			overflow-x: auto;
+			scrollbar-width: none;
+		}
+		.filter_btn {
+			padding: 0.35rem 0.9rem;
+			border: 1px solid #888;
+			border-radius: 999px;
+			font-size: 1rem;
+			font-weight: 600;
+			color: #555;
+			white-space: nowrap;
+			cursor: pointer;
+		}
+		.filter_btn:hover {
+			background: #f3f2ef;
+		}
+		.filter_btn.active {
+			background: #01754f;
+			border-color: #01754f;
+			color: #fff;
+		}
+		.divider {
+			height: 1.75rem;
+			border-left: 1px solid #e0dfdc;
+			margin: 0 0.1rem;
+		}
+		.chat_layout {
+			flex: 1;
+			min-height: 0;
+			display: grid;
+			grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+			border-top: 1px solid #e0dfdc;
+		}
+		.chat_list {
+			min-height: 0;
+			overflow-y: auto;
+		}
+		.chat_item {
+			display: flex;
+			gap: 0.8rem;
+			padding: 1rem;
+			border-left: 3px solid transparent;
+			border-bottom: 1px solid #eee;
+			cursor: pointer;
+		}
+		.chat_item:hover {
+			background: #f3f2ef;
+		}
+		.chat_info {
+			min-width: 0;
+			flex: 1;
+		}
+		.chat_top {
+			display: flex;
+			justify-content: space-between;
+			gap: 0.5rem;
+		}
+		.chat_name {
+			font-size: 1rem;
+			font-weight: 500;
+		}
+		.chat_time {
+			font-size: 0.875rem;
+			color: #666;
+			flex-shrink: 0;
+		}
+		.last_message {
+			font-size: 0.875rem;
+			color: #666;
+			margin-top: 0.2rem;
+			line-height: 1.4;
+		}
+		.avatar {
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			object-fit: cover;
+		}
+		.avatar.small_avatar {
+			width: 2.9rem;
+			height: 2.9rem;
+			flex-basis: 2.5rem;
+			font-size: 0.875rem;
+		}
+		.avatar.tiny_avatar {
+			width: 1.5rem;
+			height: 1.5rem;
+			flex-basis: 1.5rem;
+		}
+		.chat_box {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+			min-height: 0;
+			border-left: 1px solid #e0dfdc;						
+		}
+		.chat_head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem;
+			padding: 0.5rem 1rem;
+			border-bottom: 1px solid #e0dfdc;
+		}
+		.chat_head h2 {
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.chat_head p {
+			font-size: 0.775rem;
+			color: #555;
+		}
+		.star_box{
+			display:flex;
+		}
+		.chat_body {			
+			overflow-y: auto;
+			padding: 0 1rem 1rem;
+		}
+		.chat_date {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			margin: 0.5rem 0 1rem;
+			font-size: 0.75rem;
+			font-weight: 600;
+			letter-spacing: 0.08em;
+			color: #555;
+		}
+		.chat_date::before,
+		.chat_date::after {
+			content: "";
+			flex: 1;
+			border-top: 1px solid #e0dfdc;
+		}
+		.message {
+			display: flex;
+			gap: 0.75rem;
+			margin-bottom: 1.25rem;
+		}
+		.sender_name {
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.message_time {
+			font-size: 0.875rem;
+			font-weight: 400;
+			color: #666;
+		}
+		.message_text {
+			font-size: 1rem;
+			margin-top: 0.4rem;
+			line-height: 1.45;
+		}
+		.seen {
+			display: flex;
+			justify-content: flex-end;
+		}
+		.write_box {
+			border-top: 1px solid #e0dfdc;
+			padding: 0.75rem 1rem 0.5rem;
+		}
+		.write_area {
+			display: flex;
+			gap: 0.5rem;
+			background: #f3f2ef;
+			border-radius: 8px;
+			padding: 0.5rem 0.75rem;
+		}
+		.write_area textarea {
+			flex: 1;
+			height: 3rem;
+			resize: none;
+			border: 0;
+			outline: 0;
+			background: transparent;
+			font: inherit;
+			font-size: 1rem;
+		}
+		.write_bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-top: 0.5rem;
+		}
+		.write_bar .write_tools {
+			display: flex;
+			align-items: center;
+			gap: 0.25rem;
+		}
+		.gif_icon {
+			border: 2px solid #444;
+			border-radius: 4px;
+			font-size: 0.625rem;
+			font-weight: 700;
+			padding: 0 0.2rem;
+			color: #444;
+			margin: 0 0.35rem;
+		}
+		.send_box {
+			display: flex;
+			align-items: center;
+			gap: 0.25rem;
+		}
+		.send_btn {
+			border: 0;
+			border-radius: 999px;
+			background: #e0dfdc;
+			color: #777;
+			padding: 0.4rem 1.1rem;
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.sidebar {
+			position: sticky;
+			top: 4.8rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+		}
+		.premium_ad {
+			padding: 0.6rem 1rem 1.5rem;
+			text-align: center;
+		}
+		.ad_title {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 0.5rem;
+			font-size: 0.875rem;
+			color: #444;
+		}
+		.ad_title i {
+			font-size: 1.25rem;
+		}
+		.premium_text {
+			font-size: 0.875rem;
+			line-height: 1.4;
+			color: #666;
+		}
+		.premium_profile {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 1.5rem;
+			margin-top: 0.75rem;
+		}
+		.premium_profile img {
+			width: 5rem;
+			height: 5rem;
+			border-radius: 50%;
+			object-fit: cover;
+		}
+		.premium_logo {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+			font-size: 0.9375rem;
+			font-weight: 500;
+		}
+		.premium_logo span {
+			width: 0.75rem;
+			height: 0.75rem;
+			background: #e7a91b;
+			transform: rotate(45deg);
+		}
+		.premium_message {
+			font-size: 1rem;
+			color: #333;
+			margin-top: 1.5rem;
+		}
+		.try_btn {
+			margin-top: 1.25rem;
+			padding: 0.4rem 1.5rem;
+			border: 1.5px solid #0a66c2;
+			border-radius: 25px;
+			background: #fff;
+			color: #0a66c2;
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.try_btn:hover {
+			background: #e8f3ff;
+		}
+		.footer_links {
+			display: flex;
+			justify-content: center;
+			flex-wrap: wrap;
+			gap: 0.5rem 1rem;
+			line-height: 1.4;
+		}
+		.footer_links a {
+			color: #666;
+			font-size: 0.75rem;
+		}
+		.footer_links a:hover {
+			text-decoration: underline;
+			color: #0a66c2;
+		}
+		.footer_links i {
+			margin-left: 3px;
+		}
+		.copyright {
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 0.75rem;
+			margin-top: 1rem;
+			color: #222;
+		}
+		.linkedin_text {
+			color: #0a66c2;
+			font-size: 1rem;
+			font-weight: bold;
+		}
+		.linkedin_text span {
+			background: #0a66c2;
+			color: #fff;
+			padding: 0 2px;
+		}
+		.company_text {
+			font-size: 0.875rem;
+		}
+		.float_bar {
+			position: fixed;
+			bottom: 0;
+			right: 1.5rem;
+			width: 18rem;
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.5rem 0.75rem;
+			background: #fff;
+			border: 1px solid #e0dfdc;
+			border-bottom: 0;
+			border-radius: 10px 10px 0 0;
+			box-shadow: 0 0 6px #00000026;
+			z-index: 50;
+		}
+		.float_bar .avatar {
+			width: 2rem;
+			height: 2rem;
+			flex-basis: 2rem;
+		}
+		.float_bar strong {
+			flex: 1;
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.float_bar .icon_btn {
+			width: 2rem;
+			height: 2rem;
+		}
+		:focus-visible {
+			outline: 3px solid #0a66c2;
+			outline-offset: 2px;
+		}
+
+		@media (max-width: 1160px) {
+			main {
+				padding-inline: 1rem;
+			}
+		}
+
+		@media (max-width: 1100px) {
+			.navbar {
+				padding: 0 1rem;
+			}
+			.nav_link {
+				padding: 0.7rem 0.8rem;
+			}
+			main {
+				grid-template-columns: minmax(0, 1fr);
+			}
+			.sidebar {
+				display: none;
+			}
+		}
+
+		@media (max-width: 960px) {
+			.top_left {
+				flex: 0 0 auto;
+				max-width: none;
+			}
+			.input_box {
+				display: none;
+			}
+			.top_icon {
+				display: block;
+				font-size: 1.4375rem;
+				margin-left: 5px;
+			}
+			.nav_link span:not(.nav_icon) {
+				display: none;
+			}
+			.chat_layout {
+				grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+			}
+		}
+
+		@media (max-width: 767px) {
+			.navbar {
+				padding: 0.5rem 0.8rem;
+				gap: 0.5rem;
+			}
+			.linkedin_icon {
+				font-size: 2.2rem;
+			}
+			.top_icon {
+				font-size: 1.3125rem;
+			}
+			nav {
+				position: fixed;
+				bottom: 0;
+				left: 0;
+				right: 0;
+				justify-content: space-around;
+				background: #fff;
+				border-top: 1px solid #e0dfdc;
+				z-index: 100;
+			}
+			.nav_link {
+				flex: 1;
+				padding: 0.4rem 0;
+				font-size: 0.65rem;
+			}
+			.nav_icon {
+				font-size: 1.35rem;
+			}
+			.desktop_only,
+			.float_bar {
+				display: none;
+			}
+			body {
+				padding-bottom: 60px;
+			}
+			main {
+				padding: 0.7rem 0.5rem;
+			}
+			.message_box {
+				height: auto;
+			}
+			.top_bar {
+				flex-wrap: wrap;
+			}
+			.message_search {
+				max-width: none;
+				order: 3;
+				flex-basis: 100%;
+			}
+			.chat_layout {
+				grid-template-columns: minmax(0, 1fr);
+			}
+			.chat_list {
+				max-height: 20rem;
+			}
+			.chat_box {
+				height: 32rem;
+				border-left: 0;
+				border-top: 1px solid #e0dfdc;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<header class="navbar">
+		<div class="top_left">
+			<i class="fa-brands fa-linkedin linkedin_icon"></i>
+			<div class="input_box">
+				<i class="ri-search-line"></i>
+				<input type="text" placeholder="Search">
+			</div>
+			<i class="ri-search-line top_icon"></i>
+		</div>
+
+		<nav>
+			<a href="index.html" class="nav_link">
+				<span class="nav_icon"><i class="ri-home-5-fill"></i></span>
+				<span>Home</span>
+			</a>
+			<a href="network.html" class="nav_link">
+				<span class="nav_icon"><i class="ri-group-line"></i><span class="badge">28</span></span>
+				<span>Network</span>
+			</a>
+			<a href="job.html" class="nav_link">
+				<span class="nav_icon"><i class="ri-briefcase-4-line"></i></span>
+				<span>Jobs</span>
+			</a>
+			<a href="message.html" class="nav_link active">
+				<span class="nav_icon"><i class="ri-message-3-fill"></i><span class="badge">13</span></span>
+				<span>Message</span>
+			</a>
+			<a href="notification.html" class="nav_link">
+				<span class="nav_icon"><i class="ri-notification-3-line"></i><span class="badge">19</span></span>
+				<span>Alerts</span>
+			</a>
+			<a href="#" class="nav_link desktop_only">
+				<img class="profile_icon" src="https://yt3.ggpht.com/yti/ANjgQV-nwZirt5-Hn5oOMmOU9uOA8t3wg8_bgBEhOC6K7V_Rhw=s88-c-k-c0x00ffffff-no-rj-mo" alt="Profile">
+				<span>Me <i class="ri-arrow-down-s-fill"></i></span>
+			</a>
+			<a href="#" class="nav_link desktop_only">
+				<span class="nav_icon"><i class="ri-apps-2-line"></i></span>
+				<span>For Business</span>
+			</a>
+			<a href="#" class="nav_link desktop_only">
+				<span class="nav_icon"><i class="ri-focus-2-line"></i></span>
+				<span>Advertise</span>
+			</a>
+		</nav>
+	</header>
+
+	<main>
+		<div class="card message_box">
+			<div class="top_bar">
+				<h1>Messaging</h1>
+				<div class="message_search">
+					<i class="ri-search-line"></i>
+					<input type="text" placeholder="Search messages">
+				</div>
+				<div class="top_actions">
+					<button class="icon_btn"><i class="ri-more-fill"></i></button>
+					<button class="icon_btn"><i class="ri-edit-box-line"></i></button>
+				</div>
+			</div>
+			<div class="filters">
+				<span class="filter_btn active">Focused <i class="ri-arrow-down-s-fill"></i></span>
+				<span class="divider"></span>
+				<span class="filter_btn">Jobs</span>
+				<span class="filter_btn">Unread</span>
+				<span class="filter_btn">Connections</span>
+				<span class="filter_btn">InMail</span>
+				<span class="filter_btn">Starred</span>
+			</div>
+
+			<div class="chat_layout">
+				<input type="radio" name="input_box" id="c1" checked hidden>
+				<aside class="chat_list" >
+					<div class="chat_item">
+						<div class="avatar">
+							<img class="avatar small_avatar" alt="Person" src="https://media.licdn.com/dms/image/v2/D4E35AQHSivgazXmxqA/profile-framedphoto-shrink_100_100/B4EZ.Vg_HtHkAg-/0/1784919880654?e=1799060400&v=beta&t=95aGoUjXvvYdzuSEFMWr0X1PFNrhArMiq4P4UL6_VvM">
+						</div>
+						<div class="chat_info">
+							<div class="chat_top"><span class="chat_name">Prasad Khalekar</span><span class="chat_time">Oct 13</span></div>
+							<p class="last_message">Prasad Khalekar: okay</p>
+						</div>
+					</div>
+					<div class="chat_item">
+						<div class="avatar">
+							<img class="avatar small_avatar" alt="Person" src="https://media.licdn.com/dms/image/v2/D4E03AQHkSX1b1BrH0Q/profile-displayphoto-shrink_200_200/B4EZU5gmvZG0AY-/0/1740426604326?e=1799884800&v=beta&t=30v9bI1eGe1sW8BTMxTnFqqNPOU7q0JT1JeAuCfDouo">
+						</div>
+						<div class="chat_info">
+							<div class="chat_top"><span class="chat_name">Bereket Melaku</span><span class="chat_time">Sep 19</span></div>
+							<p class="last_message">You: Yeah</p>
+						</div>
+					</div>
+					<div class="chat_item">
+						<div class="avatar">
+							<img class="avatar small_avatar" alt="Person" src="https://media.licdn.com/dms/image/v2/D5603AQFHCTOjMwCWUA/profile-displayphoto-scale_200_200/B56Z6hJ8VjKIAc-/0/1780820202103?e=1799884800&v=beta&t=uuDLsaNJ6dOUDDumVhwIOOfISjrCuV2Ttibcz0UVv7s">
+						</div>
+						<div class="chat_info">
+							<div class="chat_top"><span class="chat_name">Amir Ansari</span><span class="chat_time">Aug 29</span></div>
+							<p class="last_message">You: Alhamdulillah thik hu</p>
+						</div>
+					</div>
+					<div class="chat_item">
+						<div class="avatar">
+							<img class="avatar small_avatar" alt="Person" src="https://media.licdn.com/dms/image/v2/D4D03AQEbbYhV7-kTlQ/profile-displayphoto-scale_200_200/B4DaIEY45pJAAc-/0/1795369967111?e=1799884800&v=beta&t=wncV34KWNk8aWYoD9RrwX1NwGZ8eDINmn6aNApdrU60">
+						</div>
+						<div class="chat_info">
+							<div class="chat_top"><span class="chat_name">Khursheed Ahmed</span><span class="chat_time">Aug 26</span></div>
+							<p class="last_message">Job Application Status || HRM Counsel</p>
+						</div>
+					</div>
+					<div class="chat_item">
+						<div class="avatar">
+							<img class="avatar small_avatar" alt="Person" src="https://media.licdn.com/dms/image/v2/D4E03AQHOSrsLDb9dng/profile-displayphoto-scale_100_100/B4EaBW3TULHoAY-/0/1788163733386?e=1799884800&v=beta&t=kSiFQBHCcLvV7ediqTF-ITZ2E139VdPaNwsN7QwGB2U">
+						</div>
+						<div class="chat_info">
+							<div class="chat_top"><span class="chat_name">Aysha Khan</span><span class="chat_time">Aug 23</span></div>
+							<p class="last_message">Aysha Khan: Jazakallah</p>
+						</div>
+					</div>
+				</aside>
+				<section class="chat_box">
+					<div class="chat_head">
+						<div>
+							<h2>Prasad Khalekar</h2>
+							<p>Savitribai Phule Pune University (SPPU) Presently Pursuing a course</p>
+						</div>
+						<div class="star_box">
+							<a href="#" class="icon_btn"><i class="ri-more-fill"></i></a>
+							<a href="#" class="icon_btn"><i class="ri-star-line"></i></a>
+						</div>
+					</div>
+					<div class="chat_body">
+						<p class="chat_date">OCT 13</p>
+						<div class="message">
+							<img class="avatar small_avatar" alt="Person" src="https://media.licdn.com/dms/image/v2/D4E35AQHSivgazXmxqA/profile-framedphoto-shrink_100_100/B4EZ.Vg_HtHkAg-/0/1784919880654?e=1799060400&v=beta&t=95aGoUjXvvYdzuSEFMWr0X1PFNrhArMiq4P4UL6_VvM">
+							<div>
+								<p class="sender_name">Prasad Khalekar<span class="message_time">(He/Him) • 3:37 PM</span></p>
+								<p class="message_text">okay</p>
+							</div>
+						</div>
+						<div class="seen">
+							<div class="avatar tiny_avatar" style="background:#6a4d3a;font-size:0.66rem">
+								jj
+							</div>
+						</div>
+					</div>
+					<div class="write_box">
+						<div class="write_area">
+							<textarea placeholder="Write a message…"></textarea>
+							<button class="icon_btn"><i class="ri-arrow-up-s-line"></i></button>
+						</div>
+						<div class="write_bar">
+							<div class="write_tools">
+								<button class="icon_btn"><i class="ri-image-line"></i></button>
+								<button class="icon_btn"><i class="ri-attachment-2"></i></button>
+								<span class="gif_icon">GIF</span>
+								<button class="icon_btn"><i class="ri-emotion-line"></i></button>
+							</div>
+							<div class="send_box">
+								<button class="send_btn">Send</button>
+								<button class="icon_btn"><i class="ri-more-fill"></i></button>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+
+		<aside class="sidebar">
+			<div class="card premium_ad">
+				<div class="ad_title">
+					<span>Ad</span>
+					<i class="ri-more-fill"></i>
+				</div>
+				<p class="premium_text">Abuzar, here's a 1-month free trial of LinkedIn Premium</p>
+				<div class="premium_profile">
+					<img src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-scale_400_400/B4DaIc609xIcAg-/0/1795781516146?e=1799884800&v=beta&t=R7WjPUIysULTE0IIiskJriTxrN0nLDZJOpYEfFkOyAk" alt="Profile photo">
+					<div class="premium_logo"><span></span> Premium</div>
+				</div>
+				<p class="premium_message">Job search smarter with Premium</p>
+				<button class="try_btn">Try for free</button>
+			</div>
+
+			<div class="footer_links">
+				<a href="#">About</a>
+				<a href="#">Accessibility</a>
+				<a href="#">Help Center</a>
+				<a href="#">Privacy &amp; Terms <i class="ri-arrow-down-s-fill"></i></a>
+				<a href="#">Ad Choices</a>
+				<a href="#">Advertising</a>
+				<a href="#">Business Services <i class="ri-arrow-down-s-fill"></i></a>
+				<a href="#">Get the LinkedIn app</a>
+				<a href="#">More</a>
+				<div class="copyright">
+					<span class="linkedin_text">Linked<span>in</span></span>
+					<span class="company_text">LinkedIn Corporation © 2026</span>
+				</div>
+			</div>
+		</aside>
+	</main>
+
+	<div class="float_bar">
+		<img class="avatar" alt="" src="https://media.licdn.com/dms/image/v2/D4D03AQF4cJudvEJzGg/profile-displayphoto-scale_400_400/B4DaIc609xIcAg-/0/1795781516146?e=1799884800&v=beta&t=R7WjPUIysULTE0IIiskJriTxrN0nLDZJOpYEfFkOyAk">
+		<strong>Messaging</strong>
+		<button class="icon_btn"><i class="ri-more-fill"></i></button>
+		<button class="icon_btn"><i class="ri-edit-box-line"></i></button>
+		<button class="icon_btn"><i class="ri-arrow-up-s-line"></i></button>
+	</div>
+</body>
+</html>
